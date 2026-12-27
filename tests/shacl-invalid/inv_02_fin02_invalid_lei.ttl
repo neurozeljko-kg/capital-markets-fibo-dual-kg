@@ -1,0 +1,8 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_02#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+
+ex:Entity_BadLEI
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "BAD-LEI-123"^^xsd:string .

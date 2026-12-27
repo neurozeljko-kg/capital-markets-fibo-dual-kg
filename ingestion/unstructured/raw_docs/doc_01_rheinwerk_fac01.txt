@@ -1,0 +1,13 @@
+CREDIT AGREEMENT — SENIOR TERM LOAN A (FAC_01)
+Document URI: https://neurozeljko.github.io/capital-markets-fibo-dual-kg/docs/doc_01_rheinwerk_fac01.txt
+Borrower: RheinWerk Industrial GmbH
+Facility Reference: FAC_01
+Effective Date: 2024-01-15
+Extraction Pipeline: CMKG_CovenantNLP_v1
+
+Section 7.1 Financial Maintenance Covenants:
+[COVENANT|id=COV_01|facility=FAC_01|borrower=RheinWerk Industrial GmbH|metric=NetDebtToEBITDA|op=<=|threshold=3.50|observed=2.85|confidence=0.96]
+The Borrower shall maintain a consolidated Net Debt / EBITDA leverage ratio of <= 3.50x at each quarterly testing date (Q4 2026 observed: 2.85x).
+
+[COVENANT|id=COV_02|facility=FAC_01|borrower=RheinWerk Industrial GmbH|metric=InterestCoverage|op=>=|threshold=3.00|observed=4.10|confidence=0.95]
+The Borrower shall maintain an Interest Coverage Ratio of >= 3.00x on a trailing twelve-month basis (Q4 2026 observed: 4.10x).

@@ -1,0 +1,8 @@
+CMKG OWL 2 DL & SWRL Reasoning Report
+=====================================
+
+Engine: Offline structural check (ROBOT CLI not found on local PATH; full headless ROBOT + HermiT executes in CI Stage 2).
+Ontology modules parsed: 859 triples
+OWL classes declared: 62
+DL-safe SWRL rules parsed: 7
+Negative OWL 2 DL fixtures present: 5

@@ -1,0 +1,25 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# macOS & IDE noise
+.DS_Store
+.vscode/
+.idea/
+
+# Local secrets / environment overrides
+.env
+.env.*
+
+# Protégé / temp outputs
+*.tmp
+_core_reasoned_tmp.owl

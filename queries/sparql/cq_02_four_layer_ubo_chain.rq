@@ -1,0 +1,19 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-fnd-rel-rel: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?person ?personName ?l1 ?l2 ?l3 ?target ?targetName
+       (ROUND(xsd:decimal(?p1) * xsd:decimal(?p2) * xsd:decimal(?p3) * xsd:decimal(?p4) / 10000.0) / 100.0 AS ?effectivePct)
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    BIND(cmkg:Person_NP_01 AS ?person)
+    BIND(cmkg:Entity_LE_04 AS ?target)
+    ?person fibo-fnd-rel-rel:hasFormalName ?personName .
+    ?target fibo-fnd-rel-rel:hasLegalName ?targetName .
+    ?h1 a cmkg:EquityHolding ; cmkg:hasHolder ?person ; cmkg:holdsShareInEntity ?l1 ; cmkg:ownershipPercentage ?p1 .
+    ?h2 a cmkg:EquityHolding ; cmkg:hasHolder ?l1 ; cmkg:holdsShareInEntity ?l2 ; cmkg:ownershipPercentage ?p2 .
+    ?h3 a cmkg:EquityHolding ; cmkg:hasHolder ?l2 ; cmkg:holdsShareInEntity ?l3 ; cmkg:ownershipPercentage ?p3 .
+    ?h4 a cmkg:EquityHolding ; cmkg:hasHolder ?l3 ; cmkg:holdsShareInEntity ?target ; cmkg:ownershipPercentage ?p4 .
+    FILTER (?l1 != ?l2 && ?l2 != ?l3 && ?l3 != ?target)
+  }
+}

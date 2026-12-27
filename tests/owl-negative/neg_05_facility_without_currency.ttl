@@ -1,0 +1,18 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_05#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_05_facility_without_currency>
+    rdf:type owl:Ontology ;
+    owl:imports <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology/1.0.0> .
+
+# Explicitly states 0 currencies (required under Open World Assumption to contradict minQualifiedCardinality 1).
+ex:CurrencyLessFacility
+    rdf:type owl:NamedIndividual , cmkg:CreditFacility ,
+             [ rdf:type owl:Restriction ;
+               owl:onProperty fibo-fnd-acc-cur:hasCurrency ;
+               owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+               owl:onClass fibo-fnd-acc-cur:Currency ] .

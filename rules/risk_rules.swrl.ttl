@@ -1,0 +1,210 @@
+@prefix : <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/rules/risk#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-fnd-pty-pty: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/rules/risk>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/rules/risk/1.0.0> ;
+    owl:imports <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:created "2026-12-26T00:00:00Z"^^xsd:dateTime ;
+    dcterms:creator "Željko Popov" ;
+    rdfs:label "CMKG DL-Safe SWRL Financial Risk Rules (SWRL-01 to SWRL-04)"@en ;
+    rdfs:comment "DL-safe SWRL rules for indirect control propagation, sanction contagion, covenant breach classification, and high-risk counterparty derivation without non-DL built-ins so HermiT reasons deterministically."@en .
+
+#################################################################
+#    OWL 2 DL Helper Definitions for SWRL Rules
+#################################################################
+
+cmkg:isBreached
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:FinancialCovenant ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is covenant breached"@en .
+
+cmkg:SanctionedParty
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-pty:IndependentParty ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty cmkg:isSanctioned ;
+        owl:hasValue "true"^^xsd:boolean
+    ] ;
+    rdfs:label "Sanctioned Party"@en .
+
+cmkg:BreachedCovenant
+    rdf:type owl:Class ;
+    rdfs:subClassOf cmkg:FinancialCovenant ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty cmkg:isBreached ;
+        owl:hasValue "true"^^xsd:boolean
+    ] ;
+    rdfs:label "Breached Covenant"@en .
+
+#################################################################
+#    SWRL Variables
+#################################################################
+
+:var_a rdf:type swrl:Variable .
+:var_b rdf:type swrl:Variable .
+:var_c rdf:type swrl:Variable .
+:var_f rdf:type swrl:Variable .
+:var_g rdf:type swrl:Variable .
+:var_o rdf:type swrl:Variable .
+
+#################################################################
+#    SWRL-01: Indirect Control Propagation
+#    controls(?a, ?b) ^ controls(?b, ?c) -> indirectlyControls(?a, ?c)
+#################################################################
+
+:SWRL_01_IndirectControl
+    rdf:type swrl:Imp ;
+    rdfs:label "SWRL-01 Indirect Control"@en ;
+    rdfs:comment "Derives transitive indirect control from chained direct control relations."@en ;
+    swrl:body (
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate cmkg:controls ;
+          swrl:argument1 :var_a ;
+          swrl:argument2 :var_b ]
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate cmkg:controls ;
+          swrl:argument1 :var_b ;
+          swrl:argument2 :var_c ]
+    ) ;
+    swrl:head (
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate cmkg:indirectlyControls ;
+          swrl:argument1 :var_a ;
+          swrl:argument2 :var_c ]
+    ) .
+
+#################################################################
+#    SWRL-02: Sanction Contagion (via Guarantor or Controller)
+#################################################################
+
+:SWRL_02a_SanctionContagionViaGuarantor
+    rdf:type swrl:Imp ;
+    rdfs:label "SWRL-02a Sanction Contagion via Guarantor"@en ;
+    swrl:body (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:CreditFacility ;
+          swrl:argument1 :var_f ]
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate fibo-fbc-dae-dbt:hasBorrower ;
+          swrl:argument1 :var_f ;
+          swrl:argument2 :var_b ]
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate fibo-fbc-dae-dbt:hasGuarantor ;
+          swrl:argument1 :var_f ;
+          swrl:argument2 :var_g ]
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:SanctionedParty ;
+          swrl:argument1 :var_g ]
+    ) ;
+    swrl:head (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:SanctionContagionRisk ;
+          swrl:argument1 :var_b ]
+    ) .
+
+:SWRL_02b_SanctionContagionViaController
+    rdf:type swrl:Imp ;
+    rdfs:label "SWRL-02b Sanction Contagion via Direct Controller"@en ;
+    swrl:body (
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate cmkg:controls ;
+          swrl:argument1 :var_o ;
+          swrl:argument2 :var_b ]
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:SanctionedParty ;
+          swrl:argument1 :var_o ]
+    ) ;
+    swrl:head (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:SanctionContagionRisk ;
+          swrl:argument1 :var_b ]
+    ) .
+
+:SWRL_02c_SanctionContagionViaIndirectController
+    rdf:type swrl:Imp ;
+    rdfs:label "SWRL-02c Sanction Contagion via Indirect Controller"@en ;
+    swrl:body (
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate cmkg:indirectlyControls ;
+          swrl:argument1 :var_o ;
+          swrl:argument2 :var_b ]
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:SanctionedParty ;
+          swrl:argument1 :var_o ]
+    ) ;
+    swrl:head (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:SanctionContagionRisk ;
+          swrl:argument1 :var_b ]
+    ) .
+
+#################################################################
+#    SWRL-03: Covenant Breach -> BreachedFacility
+#################################################################
+
+:SWRL_03_CovenantBreach
+    rdf:type swrl:Imp ;
+    rdfs:label "SWRL-03 Covenant Breach"@en ;
+    swrl:body (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:BreachedCovenant ;
+          swrl:argument1 :var_c ]
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate cmkg:appliesToFacility ;
+          swrl:argument1 :var_c ;
+          swrl:argument2 :var_f ]
+    ) ;
+    swrl:head (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:BreachedFacility ;
+          swrl:argument1 :var_f ]
+    ) .
+
+#################################################################
+#    SWRL-04: High-Risk Counterparty Classification
+#################################################################
+
+:SWRL_04a_HighRiskFromBreachedFacility
+    rdf:type swrl:Imp ;
+    rdfs:label "SWRL-04a High-Risk Counterparty from Breached Facility"@en ;
+    swrl:body (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:BreachedFacility ;
+          swrl:argument1 :var_f ]
+        [ rdf:type swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate fibo-fbc-dae-dbt:hasBorrower ;
+          swrl:argument1 :var_f ;
+          swrl:argument2 :var_b ]
+    ) ;
+    swrl:head (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:HighRiskCounterparty ;
+          swrl:argument1 :var_b ]
+    ) .
+
+:SWRL_04b_HighRiskFromSanctionContagion
+    rdf:type swrl:Imp ;
+    rdfs:label "SWRL-04b High-Risk Counterparty from Sanction Contagion"@en ;
+    swrl:body (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:SanctionContagionRisk ;
+          swrl:argument1 :var_b ]
+    ) ;
+    swrl:head (
+        [ rdf:type swrl:ClassAtom ;
+          swrl:classPredicate cmkg:HighRiskCounterparty ;
+          swrl:argument1 :var_b ]
+    ) .

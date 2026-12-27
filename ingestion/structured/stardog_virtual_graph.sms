@@ -1,0 +1,65 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/>
+PREFIX fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/>
+PREFIX fibo-fnd-rel-rel: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/>
+PREFIX fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/>
+PREFIX fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+MAPPING urn:cmkg:mapping:legal_entities
+FROM SQL {
+    SELECT entity_id, legal_name, lei, jurisdiction_code, group_id, is_sanctioned, source_system
+    FROM legal_entities
+    WHERE entity_status_code <> 'DISSOLVED'
+}
+TO {
+    ?entity a fibo-be-le-lp:LegalEntity ;
+        fibo-fnd-rel-rel:hasLegalName ?legal_name ;
+        cmkg:leiValue ?lei ;
+        cmkg:hasJurisdiction ?jur ;
+        cmkg:belongsToGroup ?group ;
+        cmkg:isSanctioned ?sanctioned ;
+        cmkg:sourceSystem ?source_system .
+}
+WHERE {
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{entity_id}") AS ?entity)
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Jur_{jurisdiction_code}") AS ?jur)
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Group_{group_id}") AS ?group)
+    BIND(xsd:boolean(?is_sanctioned) AS ?sanctioned)
+}
+
+;
+
+MAPPING urn:cmkg:mapping:credit_facilities
+FROM SQL {
+    SELECT facility_id, facility_name, borrower_id, lender_id, guarantor_id,
+           currency_code, principal_amount, facility_status, effective_date, maturity_date, source_system
+    FROM credit_facilities
+    WHERE facility_status = 'Active'
+}
+TO {
+    ?facility a cmkg:CreditFacility ;
+        cmkg:facilityId ?facility_id ;
+        rdfs:label ?facility_name ;
+        fibo-fbc-dae-dbt:hasBorrower ?borrower ;
+        fibo-fbc-dae-dbt:hasLender ?lender ;
+        fibo-fbc-dae-dbt:hasGuarantor ?guarantor ;
+        fibo-fnd-acc-cur:hasCurrency ?currency ;
+        cmkg:currencyCode ?currency_code ;
+        cmkg:principalAmount ?principal ;
+        cmkg:facilityStatus ?facility_status ;
+        cmkg:effectiveDate ?eff_date ;
+        fibo-fbc-fi-fi:hasMaturityDate ?mat_date ;
+        cmkg:sourceSystem ?source_system .
+}
+WHERE {
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Facility_{facility_id}") AS ?facility)
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{borrower_id}") AS ?borrower)
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{lender_id}") AS ?lender)
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{guarantor_id}") AS ?guarantor)
+    BIND(TEMPLATE("https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Currency_{currency_code}") AS ?currency)
+    BIND(xsd:decimal(?principal_amount) AS ?principal)
+    BIND(xsd:date(?effective_date) AS ?eff_date)
+    BIND(xsd:date(?maturity_date) AS ?mat_date)
+}

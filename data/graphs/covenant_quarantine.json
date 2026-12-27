@@ -1,0 +1,35 @@
+[
+  {
+    "covenant_id": "COV_Q1",
+    "facility_id": "FAC_05",
+    "borrower_name": "NordStern Funding SPV I S.a r.l.",
+    "source_file": "doc_02_nordstern_spv_fac05.txt",
+    "reason_code": "SHACL_INGESTION_GATE_REJECTED",
+    "details": [
+      "[FIN-07] FinancialCovenant extractionConfidence must be >= 0.80 and <= 1.00."
+    ],
+    "source_excerpt": "Illegible handwritten margin addendum referencing liquidity buffer ratio >= 1.10x with OCR confidence 0.62 (below FIN-07 threshold 0.80)."
+  },
+  {
+    "covenant_id": "COV_Q2",
+    "facility_id": "FAC_99",
+    "borrower_name": "Phantom Shipping Holdings Ltd",
+    "source_file": "doc_04_meridian_container_fac10.txt",
+    "reason_code": "UNRESOLVED_ENTITY_OR_FACILITY",
+    "details": [
+      "Facility 'FAC_99' or borrower 'Phantom Shipping Holdings Ltd' failed canonical resolution against active credit catalog."
+    ],
+    "source_excerpt": "Cross-reference to non-existent facility FAC_99 and unmapped entity Phantom Shipping Holdings Ltd."
+  },
+  {
+    "covenant_id": "COV_Q3",
+    "facility_id": "FAC_14",
+    "borrower_name": "Vega Structured Finance S.a r.l.",
+    "source_file": "doc_05_vega_spv_fac14.txt",
+    "reason_code": "SHACL_INGESTION_GATE_REJECTED",
+    "details": [
+      "[FIN-07] FinancialCovenant thresholdValue must be strictly positive (> 0)."
+    ],
+    "source_excerpt": "Parser artifact yielding negative covenant threshold <= -1.50x (rejected by SHACL FIN-07)."
+  }
+]

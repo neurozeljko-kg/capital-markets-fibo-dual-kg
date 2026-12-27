@@ -1,0 +1,17 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_01#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-fnd-pty-rl: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_01_legal_entity_as_ubo>
+    rdf:type owl:Ontology ;
+    owl:imports <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology/1.0.0> .
+
+ex:ShellHoldCo
+    rdf:type owl:NamedIndividual , fibo-be-le-lp:LegalEntity .
+
+ex:InvalidUBORole
+    rdf:type owl:NamedIndividual , cmkg:UltimateBeneficialOwnerRole ;
+    fibo-fnd-pty-rl:isPlayedBy ex:ShellHoldCo .

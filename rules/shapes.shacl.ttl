@@ -1,0 +1,267 @@
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibo-fnd-pty-rl: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+cmkg:SHACLPrefixes
+    a owl:Ontology ;
+    sh:declare [ sh:prefix "cmkg" ; sh:namespace "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "fibo-be-le-lp" ; sh:namespace "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "fibo-fnd-aap-ppl" ; sh:namespace "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "fibo-fnd-pty-rl" ; sh:namespace "https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "fibo-fbc-dae-dbt" ; sh:namespace "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "fibo-fbc-fi-fi" ; sh:namespace "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ;
+    sh:declare [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+# FIN-01: Total active ownershipPercentage on any LegalEntity must be <= 100.0
+cmkg:FIN01_OwnershipSumShape
+    a sh:NodeShape ;
+    sh:targetClass fibo-be-le-lp:LegalEntity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[FIN-01] Total active ownershipPercentage on LegalEntity exceeds 100.0%." ;
+        sh:severity sh:Violation ;
+        sh:prefixes cmkg:SHACLPrefixes ;
+        sh:select """
+            SELECT $this (SUM(?pct) AS ?value)
+            WHERE {
+                ?h a cmkg:EquityHolding ;
+                   cmkg:holdsShareInEntity $this ;
+                   cmkg:ownershipPercentage ?pct .
+                FILTER NOT EXISTS { ?h cmkg:terminationDate ?term . }
+            }
+            GROUP BY $this
+            HAVING (SUM(?pct) > 100.0)
+        """ ;
+    ] .
+
+# FIN-02: ISO 17442 LEI Regex Validation
+cmkg:FIN02_LEIFormatShape
+    a sh:NodeShape ;
+    sh:targetClass fibo-be-le-lp:LegalEntity ;
+    sh:property [
+        sh:path cmkg:leiValue ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[0-9A-Z]{18}[0-9]{2}$" ;
+        sh:message "[FIN-02] LegalEntity must have exactly one valid ISO 17442 LEI matching ^[0-9A-Z]{18}[0-9]{2}$." ;
+        sh:severity sh:Violation ;
+    ] .
+
+# FIN-03: Direct and Indirect Circular Ownership Cycle Detection (holdsEquityIn+)
+cmkg:FIN03_CircularOwnershipShape
+    a sh:NodeShape ;
+    sh:targetClass fibo-be-le-lp:LegalEntity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[FIN-03] Circular ownership cycle detected via cmkg:holdsEquityIn+." ;
+        sh:severity sh:Violation ;
+        sh:prefixes cmkg:SHACLPrefixes ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cmkg:holdsEquityIn+ $this .
+            }
+        """ ;
+    ] .
+
+# FIN-04: No Active CreditFacility on a Dissolved LegalEntity
+cmkg:FIN04_DissolvedBorrowerShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:CreditFacility ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[FIN-04] Active CreditFacility cannot reference a Dissolved LegalEntity borrower." ;
+        sh:severity sh:Violation ;
+        sh:prefixes cmkg:SHACLPrefixes ;
+        sh:select """
+            SELECT $this ?borrower
+            WHERE {
+                $this cmkg:facilityStatus ?status ;
+                      fibo-fbc-dae-dbt:hasBorrower ?borrower .
+                ?borrower cmkg:hasEntityStatus cmkg:Status_Dissolved .
+                FILTER (LCASE(STR(?status)) = "active")
+            }
+        """ ;
+    ] .
+
+# FIN-05: ISO 4217 Currency Whitelist (EUR, USD, GBP, CHF)
+cmkg:FIN05_ISO4217CurrencyShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:CreditFacility , fibo-fbc-dae-dbt:Collateral ;
+    sh:property [
+        sh:path cmkg:currencyCode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^(EUR|USD|GBP|CHF)$" ;
+        sh:message "[FIN-05] Monetary instrument or collateral must use an allowed ISO 4217 currencyCode (EUR, USD, GBP, CHF)." ;
+        sh:severity sh:Violation ;
+    ] .
+
+# FIN-06: Chronological Consistency (effectiveDate <= terminationDate / hasMaturityDate)
+cmkg:FIN06_ChronologicalDatesShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:EquityHolding , cmkg:CreditFacility ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[FIN-06] Chronological violation: effectiveDate must be <= terminationDate / hasMaturityDate." ;
+        sh:severity sh:Violation ;
+        sh:prefixes cmkg:SHACLPrefixes ;
+        sh:select """
+            SELECT $this ?start ?end
+            WHERE {
+                {
+                    $this cmkg:effectiveDate ?start ;
+                          cmkg:terminationDate ?end .
+                    FILTER (?start > ?end)
+                }
+                UNION
+                {
+                    $this cmkg:effectiveDate ?start ;
+                          fibo-fbc-fi-fi:hasMaturityDate ?end .
+                    FILTER (?start > ?end)
+                }
+            }
+        """ ;
+    ] .
+
+# FIN-07: NLP Covenant Provenance, Confidence >= 0.80 & Positive Threshold
+cmkg:FIN07_CovenantProvenanceGateShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:FinancialCovenant ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "[FIN-07] FinancialCovenant must carry a prov:wasDerivedFrom document IRI." ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:property [
+        sh:path cmkg:extractionConfidence ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.80 ;
+        sh:maxInclusive 1.00 ;
+        sh:message "[FIN-07] FinancialCovenant extractionConfidence must be >= 0.80 and <= 1.00." ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:property [
+        sh:path cmkg:thresholdValue ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0.0 ;
+        sh:message "[FIN-07] FinancialCovenant thresholdValue must be strictly positive (> 0)." ;
+        sh:severity sh:Violation ;
+    ] .
+
+# FIN-08: Ownership and Voting Percentages Strictly in (0, 100]
+cmkg:FIN08_PercentageBoundsShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:EquityHolding ;
+    sh:property [
+        sh:path cmkg:ownershipPercentage ;
+        sh:minCount 1 ;
+        sh:minExclusive 0.0 ;
+        sh:maxInclusive 100.0 ;
+        sh:message "[FIN-08] EquityHolding ownershipPercentage must lie strictly within (0, 100]." ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:property [
+        sh:path cmkg:votingRightsPercentage ;
+        sh:minCount 1 ;
+        sh:minExclusive 0.0 ;
+        sh:maxInclusive 100.0 ;
+        sh:message "[FIN-08] EquityHolding votingRightsPercentage must lie strictly within (0, 100]." ;
+        sh:severity sh:Violation ;
+    ] .
+
+# FIN-09: Credit Facility > 5M Must Have Collateral or Guarantor
+cmkg:FIN09_HighValueFacilitySecurityShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:CreditFacility ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[FIN-09] CreditFacility exceeding 5,000,000 requires at least one Collateral or Guarantor." ;
+        sh:severity sh:Violation ;
+        sh:prefixes cmkg:SHACLPrefixes ;
+        sh:select """
+            SELECT $this ?amt
+            WHERE {
+                $this cmkg:principalAmount ?amt .
+                FILTER (?amt > 5000000)
+                FILTER NOT EXISTS { $this fibo-fbc-dae-dbt:isCollateralizedBy ?col . }
+                FILTER NOT EXISTS { $this fibo-fbc-dae-dbt:hasGuarantor ?g . }
+            }
+        """ ;
+    ] .
+
+# FIN-10: UltimateBeneficialOwnerRole Played Exclusively by NaturalPerson
+cmkg:FIN10_UBONaturalPersonOnlyShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:UltimateBeneficialOwnerRole ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[FIN-10] UltimateBeneficialOwnerRole must be played exclusively by a NaturalPerson, never a LegalEntity." ;
+        sh:severity sh:Violation ;
+        sh:prefixes cmkg:SHACLPrefixes ;
+        sh:select """
+            SELECT $this ?actor
+            WHERE {
+                $this fibo-fnd-pty-rl:isPlayedBy ?actor .
+                FILTER NOT EXISTS { ?actor a fibo-fnd-aap-ppl:NaturalPerson . }
+            }
+        """ ;
+    ] .
+
+# FIN-11: MDM Golden Record Integrity (No owl:sameAs, Priority + ExternalIdentifier Required)
+cmkg:FIN11_MDMGoldenRecordIntegrityShape
+    a sh:NodeShape ;
+    sh:targetClass fibo-be-le-lp:LegalEntity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "[FIN-11] MDM Golden Record must define goldenSourcePriority, >=1 ExternalIdentifier, and zero owl:sameAs links." ;
+        sh:severity sh:Violation ;
+        sh:prefixes cmkg:SHACLPrefixes ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this cmkg:isGoldenRecord true .
+                FILTER (
+                    NOT EXISTS { $this cmkg:goldenSourcePriority ?p . }
+                    || NOT EXISTS { $this cmkg:hasExternalIdentifier ?extId . }
+                    || EXISTS { $this owl:sameAs ?alias . }
+                )
+            }
+        """ ;
+    ] .
+
+# FIN-12: Provenance Freshness Gate on Facilities and Covenants
+cmkg:FIN12_ProvenanceFreshnessShape
+    a sh:NodeShape ;
+    sh:targetClass cmkg:CreditFacility , cmkg:FinancialCovenant ;
+    sh:property [
+        sh:path prov:generatedAtTime ;
+        sh:minCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "[FIN-12] CreditFacility and FinancialCovenant require prov:generatedAtTime (xsd:dateTime)." ;
+        sh:severity sh:Violation ;
+    ] ;
+    sh:property [
+        sh:path cmkg:sourceSystem ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "[FIN-12] CreditFacility and FinancialCovenant require non-empty cmkg:sourceSystem." ;
+        sh:severity sh:Violation ;
+    ] .

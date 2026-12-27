@@ -1,0 +1,16 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?covenant ?facility ?docURI ?charStart ?charEnd ?confidence ?excerpt
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?covenant a cmkg:BreachedCovenant ;
+              cmkg:appliesToFacility ?facility ;
+              prov:wasDerivedFrom ?docURI ;
+              cmkg:sourceCharStart ?charStart ;
+              cmkg:sourceCharEnd ?charEnd ;
+              cmkg:extractionConfidence ?confidence ;
+              cmkg:sourceExcerpt ?excerpt .
+  }
+}
+ORDER BY ?covenant

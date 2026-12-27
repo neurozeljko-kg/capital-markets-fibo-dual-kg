@@ -1,0 +1,15 @@
+STRUCTURED SPV FACILITY AGREEMENT (FAC_05)
+Document URI: https://neurozeljko.github.io/capital-markets-fibo-dual-kg/docs/doc_02_nordstern_spv_fac05.txt
+Borrower: NordStern Funding SPV I S.a r.l.
+Guarantor: Volga Trade Guarantee Holdings Ltd
+Facility Reference: FAC_05
+Effective Date: 2024-02-01
+Extraction Pipeline: CMKG_CovenantNLP_v1
+
+Section 9.2 Debt Service Maintenance:
+[COVENANT|id=COV_03|facility=FAC_05|borrower=NordStern Funding SPV I S.a r.l.|metric=DebtServiceCoverage|op=>=|threshold=1.25|observed=1.40|confidence=0.93]
+NordStern Funding SPV I S.a r.l. shall maintain a minimum Debt Service Coverage Ratio (DSCR) >= 1.25x (Q4 2026 observed: 1.40x).
+
+Section 9.9 Ambiguous Footnote (Low-Confidence OCR Scan — Quarantine Trap):
+[COVENANT|id=COV_Q1|facility=FAC_05|borrower=NordStern Funding SPV I S.a r.l.|metric=LiquidityBufferRatio|op=>=|threshold=1.10|observed=1.05|confidence=0.62]
+Illegible handwritten margin addendum referencing liquidity buffer ratio >= 1.10x with OCR confidence 0.62 (below FIN-07 threshold 0.80).

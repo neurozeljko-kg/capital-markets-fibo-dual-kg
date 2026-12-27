@@ -1,0 +1,42 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/val_01#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+
+ex:ExtID_LEI_Alpha
+    a cmkg:ExternalIdentifier , prov:Entity ;
+    cmkg:identifierSchemeName "ISO_17442_LEI"^^xsd:string ;
+    cmkg:identifierValue "549300VALALPHA000101"^^xsd:string .
+
+ex:Entity_Alpha
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300VALALPHA000101"^^xsd:string ;
+    cmkg:hasEntityStatus cmkg:Status_Active ;
+    cmkg:isGoldenRecord true ;
+    cmkg:goldenSourcePriority "1"^^xsd:integer ;
+    cmkg:hasExternalIdentifier ex:ExtID_LEI_Alpha .
+
+ex:Entity_OwnerA
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300VALOWNRA000102"^^xsd:string .
+
+ex:Entity_OwnerB
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300VALOWNRB000103"^^xsd:string .
+
+ex:Holding_A
+    a cmkg:EquityHolding ;
+    cmkg:hasHolder ex:Entity_OwnerA ;
+    cmkg:holdsShareInEntity ex:Entity_Alpha ;
+    cmkg:ownershipPercentage "65.0"^^xsd:decimal ;
+    cmkg:votingRightsPercentage "65.0"^^xsd:decimal ;
+    cmkg:effectiveDate "2023-01-01"^^xsd:date .
+
+ex:Holding_B
+    a cmkg:EquityHolding ;
+    cmkg:hasHolder ex:Entity_OwnerB ;
+    cmkg:holdsShareInEntity ex:Entity_Alpha ;
+    cmkg:ownershipPercentage "35.0"^^xsd:decimal ;
+    cmkg:votingRightsPercentage "35.0"^^xsd:decimal ;
+    cmkg:effectiveDate "2023-01-01"^^xsd:date .

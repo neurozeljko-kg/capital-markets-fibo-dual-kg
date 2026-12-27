@@ -1,0 +1,13 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_10#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-fnd-pty-rl: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+
+ex:Entity_NotNaturalPerson
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300NOTPRS00000101"^^xsd:string .
+
+ex:Role_BadUBO
+    a cmkg:UltimateBeneficialOwnerRole ;
+    fibo-fnd-pty-rl:isPlayedBy ex:Entity_NotNaturalPerson .

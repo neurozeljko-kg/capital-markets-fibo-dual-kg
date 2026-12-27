@@ -1,0 +1,239 @@
+@prefix : <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/taxonomy#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/taxonomy>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/taxonomy/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:created "2026-12-26T00:00:00Z"^^xsd:dateTime ;
+    dcterms:creator "Željko Popov" ;
+    rdfs:label "CMKG Capital Markets SKOS Taxonomy"@en ;
+    rdfs:comment "Bilingual (@en/@de) controlled vocabularies for jurisdictions, instrument types, SPV/entity disambiguation, and legal entity lifecycle statuses."@en .
+
+#################################################################
+#    OWL 2 DL Declarations for SKOS Primitives
+#################################################################
+
+dcterms:created rdf:type owl:AnnotationProperty .
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+skos:Concept rdf:type owl:Class .
+skos:ConceptScheme rdf:type owl:Class .
+
+skos:prefLabel rdf:type owl:AnnotationProperty .
+skos:altLabel rdf:type owl:AnnotationProperty .
+skos:hiddenLabel rdf:type owl:AnnotationProperty .
+skos:definition rdf:type owl:AnnotationProperty .
+skos:notation rdf:type owl:AnnotationProperty .
+skos:scopeNote rdf:type owl:AnnotationProperty .
+
+skos:inScheme rdf:type owl:ObjectProperty .
+skos:hasTopConcept rdf:type owl:ObjectProperty .
+skos:topConceptOf rdf:type owl:ObjectProperty .
+skos:broader rdf:type owl:ObjectProperty .
+skos:narrower rdf:type owl:ObjectProperty .
+
+#################################################################
+#    Scheme 1: Jurisdictions (8 concepts)
+#################################################################
+
+cmkg:JurisdictionScheme
+    rdf:type skos:ConceptScheme ;
+    skos:prefLabel "Capital Markets Jurisdiction Scheme"@en , "Kapitalmarkt-Jurisdiktionsschema"@de ;
+    skos:hasTopConcept cmkg:Jur_GLOBAL .
+
+cmkg:Jur_GLOBAL
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:topConceptOf cmkg:JurisdictionScheme ;
+    skos:notation "GLOBAL" ;
+    skos:prefLabel "Global"@en , "Global"@de .
+
+cmkg:Jur_EU
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:broader cmkg:Jur_GLOBAL ;
+    skos:notation "EU" ;
+    skos:prefLabel "European Union"@en , "Europäische Union"@de .
+
+cmkg:Jur_DE
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:broader cmkg:Jur_EU ;
+    skos:notation "DE" ;
+    skos:prefLabel "Germany"@en , "Deutschland"@de ;
+    skos:altLabel "Federal Republic of Germany"@en , "Bundesrepublik Deutschland"@de .
+
+cmkg:Jur_LU
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:broader cmkg:Jur_EU ;
+    skos:notation "LU" ;
+    skos:prefLabel "Luxembourg"@en , "Luxemburg"@de .
+
+cmkg:Jur_IE
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:broader cmkg:Jur_EU ;
+    skos:notation "IE" ;
+    skos:prefLabel "Ireland"@en , "Irland"@de .
+
+cmkg:Jur_CH
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:broader cmkg:Jur_GLOBAL ;
+    skos:notation "CH" ;
+    skos:prefLabel "Switzerland"@en , "Schweiz"@de .
+
+cmkg:Jur_UK
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:broader cmkg:Jur_GLOBAL ;
+    skos:notation "GB" ;
+    skos:prefLabel "United Kingdom"@en , "Vereinigtes Königreich"@de .
+
+cmkg:Jur_US
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:JurisdictionScheme ;
+    skos:broader cmkg:Jur_GLOBAL ;
+    skos:notation "US" ;
+    skos:prefLabel "United States"@en , "Vereinigte Staaten"@de .
+
+#################################################################
+#    Scheme 2: Instrument Types (5 concepts)
+#################################################################
+
+cmkg:InstrumentTypeScheme
+    rdf:type skos:ConceptScheme ;
+    skos:prefLabel "Financial Instrument Type Scheme"@en , "Finanzinstrument-Typenschema"@de ;
+    skos:hasTopConcept cmkg:Inst_Debt , cmkg:Inst_Equity .
+
+cmkg:Inst_Debt
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:InstrumentTypeScheme ;
+    skos:topConceptOf cmkg:InstrumentTypeScheme ;
+    skos:notation "INST-DEBT" ;
+    skos:prefLabel "Debt Instrument"@en , "Fremdkapitalinstrument"@de .
+
+cmkg:Inst_TermLoan
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:InstrumentTypeScheme ;
+    skos:broader cmkg:Inst_Debt ;
+    skos:notation "INST-TL" ;
+    skos:prefLabel "Term Loan Facility"@en , "Laufzeitkredit"@de ;
+    skos:altLabel "Senior Term Loan"@en , "TLB"@en .
+
+cmkg:Inst_RCF
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:InstrumentTypeScheme ;
+    skos:broader cmkg:Inst_Debt ;
+    skos:notation "INST-RCF" ;
+    skos:prefLabel "Revolving Credit Facility"@en , "Revolvierende Kreditlinie"@de ;
+    skos:altLabel "Revolver"@en , "RCF"@en ;
+    skos:hiddenLabel "revolving line"@en .
+
+cmkg:Inst_Equity
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:InstrumentTypeScheme ;
+    skos:topConceptOf cmkg:InstrumentTypeScheme ;
+    skos:notation "INST-EQ" ;
+    skos:prefLabel "Equity Instrument"@en , "Eigenkapitalinstrument"@de .
+
+cmkg:Inst_CommonShare
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:InstrumentTypeScheme ;
+    skos:broader cmkg:Inst_Equity ;
+    skos:notation "INST-CS" ;
+    skos:prefLabel "Common Share"@en , "Stammaktie"@de ;
+    skos:altLabel "Ordinary Share"@en .
+
+#################################################################
+#    Scheme 3: Entity Type & SPV Disambiguation (5 concepts)
+#################################################################
+
+cmkg:EntityTypeScheme
+    rdf:type skos:ConceptScheme ;
+    skos:prefLabel "Entity Type & SPV Disambiguation Scheme"@en , "Entitätstyp- und SPV-Disambiguierungsschema"@de ;
+    skos:hasTopConcept cmkg:Ent_Operating , cmkg:Ent_Holding , cmkg:Ent_SPV , cmkg:Ent_Bank , cmkg:Ent_Fund .
+
+cmkg:Ent_Operating
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityTypeScheme ;
+    skos:topConceptOf cmkg:EntityTypeScheme ;
+    skos:notation "ENT-OPCO" ;
+    skos:prefLabel "Operating Company"@en , "Operative Gesellschaft"@de ;
+    skos:altLabel "OpCo"@en ;
+    skos:scopeNote "Active revenue-generating commercial entity; not a pass-through holding or securitization vehicle."@en .
+
+cmkg:Ent_Holding
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityTypeScheme ;
+    skos:topConceptOf cmkg:EntityTypeScheme ;
+    skos:notation "ENT-HOLDCO" ;
+    skos:prefLabel "Holding Company"@en , "Holdinggesellschaft"@de ;
+    skos:altLabel "HoldCo"@en , "Parent Holding"@en ;
+    skos:hiddenLabel "group parent"@en , "holding co"@en ;
+    skos:scopeNote "Consolidating parent entity holding equity stakes in operating subsidiaries or SPVs."@en .
+
+cmkg:Ent_SPV
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityTypeScheme ;
+    skos:topConceptOf cmkg:EntityTypeScheme ;
+    skos:notation "ENT-SPV" ;
+    skos:prefLabel "Special Purpose Vehicle"@en , "Zweckgesellschaft"@de ;
+    skos:altLabel "SPV"@en , "SPE"@en , "Issuance Vehicle"@en ;
+    skos:hiddenLabel "spv vehicle"@en , "funding vehicle"@en , "orphan spv"@en ;
+    skos:scopeNote "Ring-fenced legal vehicle created for structured financing, securitization, or asset isolation — distinct from HoldCo."@en .
+
+cmkg:Ent_Bank
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityTypeScheme ;
+    skos:topConceptOf cmkg:EntityTypeScheme ;
+    skos:notation "ENT-BANK" ;
+    skos:prefLabel "Credit Institution"@en , "Kreditinstitut"@de ;
+    skos:altLabel "Bank"@en .
+
+cmkg:Ent_Fund
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityTypeScheme ;
+    skos:topConceptOf cmkg:EntityTypeScheme ;
+    skos:notation "ENT-FUND" ;
+    skos:prefLabel "Investment Fund"@en , "Investmentfonds"@de ;
+    skos:altLabel "Fund Vehicle"@en , "PE Fund"@en .
+
+#################################################################
+#    Scheme 4: Legal Entity Lifecycle Statuses (3 concepts)
+#################################################################
+
+cmkg:EntityStatusScheme
+    rdf:type skos:ConceptScheme ;
+    skos:prefLabel "Legal Entity Status Scheme"@en , "Rechtsträger-Statusschema"@de ;
+    skos:hasTopConcept cmkg:Status_Active , cmkg:Status_InLiquidation , cmkg:Status_Dissolved .
+
+cmkg:Status_Active
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityStatusScheme ;
+    skos:topConceptOf cmkg:EntityStatusScheme ;
+    skos:notation "ACTIVE" ;
+    skos:prefLabel "Active"@en , "Aktiv"@de .
+
+cmkg:Status_InLiquidation
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityStatusScheme ;
+    skos:topConceptOf cmkg:EntityStatusScheme ;
+    skos:notation "LIQUIDATION" ;
+    skos:prefLabel "In Liquidation"@en , "In Liquidation"@de .
+
+cmkg:Status_Dissolved
+    rdf:type skos:Concept ;
+    skos:inScheme cmkg:EntityStatusScheme ;
+    skos:topConceptOf cmkg:EntityStatusScheme ;
+    skos:notation "DISSOLVED" ;
+    skos:prefLabel "Dissolved"@en , "Aufgelöst"@de ;
+    skos:altLabel "Struck Off"@en , "Liquidated"@en .

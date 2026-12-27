@@ -1,0 +1,9 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?s ?o
+WHERE {
+  VALUES ?g { <urn:cmkg:graph:gold:v1.0> <urn:cmkg:graph:audit:cycles:v1.0> }
+  GRAPH ?g {
+    ?s owl:sameAs ?o .
+  }
+}

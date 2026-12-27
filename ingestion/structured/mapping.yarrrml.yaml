@@ -1,0 +1,84 @@
+prefixes:
+  cmkg: "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#"
+  fibo-be-le-lp: "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
+  fibo-fnd-aap-ppl: "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/"
+  fibo-fnd-acc-cur: "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/"
+  fibo-fnd-rel-rel: "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/"
+  fibo-fbc-dae-dbt: "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
+  fibo-fbc-fi-fi: "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/"
+  prov: "http://www.w3.org/ns/prov#"
+  rdfs: "http://www.w3.org/2000/01/rdf-schema#"
+  xsd: "http://www.w3.org/2001/XMLSchema#"
+
+mappings:
+  corporate_groups:
+    sources:
+      - [data/lakehouse/bronze/corporate_groups.parquet~parquet]
+    s: cmkg:Group_$(group_id)
+    po:
+      - [a, cmkg:CorporateGroup]
+      - [rdfs:label, $(group_name), en~lang]
+      - [cmkg:hasJurisdiction, cmkg:Jur_$(headquarters_cc)~iri]
+
+  legal_entities:
+    sources:
+      - [data/lakehouse/silver/legal_entities_clean.parquet~parquet]
+    s: cmkg:Entity_$(entity_id)
+    po:
+      - [a, fibo-be-le-lp:LegalEntity]
+      - [fibo-fnd-rel-rel:hasLegalName, $(legal_name), xsd:string]
+      - [cmkg:leiValue, $(lei), xsd:string]
+      - [cmkg:hasJurisdiction, cmkg:Jur_$(jurisdiction_code)~iri]
+      - [cmkg:belongsToGroup, cmkg:Group_$(group_id)~iri]
+      - [cmkg:isSanctioned, $(is_sanctioned), xsd:boolean]
+      - [cmkg:sourceSystem, $(source_system), xsd:string]
+
+  natural_persons:
+    sources:
+      - [data/lakehouse/bronze/natural_persons.parquet~parquet]
+    s: cmkg:Person_$(person_id)
+    po:
+      - [a, fibo-fnd-aap-ppl:NaturalPerson]
+      - [fibo-fnd-rel-rel:hasFormalName, $(full_name), xsd:string]
+      - [cmkg:hasJurisdiction, cmkg:Jur_$(nationality_code)~iri]
+      - [cmkg:isSanctioned, $(is_sanctioned), xsd:boolean]
+
+  equity_holdings:
+    sources:
+      - [data/lakehouse/silver/equity_holdings_clean.parquet~parquet]
+    s: cmkg:Holding_$(holding_id)
+    po:
+      - [a, cmkg:EquityHolding]
+      - [cmkg:holdsShareInEntity, cmkg:Entity_$(target_entity_id)~iri]
+      - [cmkg:ownershipPercentage, $(ownership_pct), xsd:decimal]
+      - [cmkg:votingRightsPercentage, $(voting_rights_pct), xsd:decimal]
+      - [cmkg:shareClass, $(share_class), xsd:string]
+      - [cmkg:effectiveDate, $(effective_date), xsd:date]
+
+  credit_facilities:
+    sources:
+      - [data/lakehouse/silver/credit_facilities_clean.parquet~parquet]
+    s: cmkg:Facility_$(facility_id)
+    po:
+      - [a, cmkg:CreditFacility]
+      - [cmkg:facilityId, $(facility_id), xsd:string]
+      - [rdfs:label, $(facility_name), en~lang]
+      - [fibo-fbc-dae-dbt:hasBorrower, cmkg:Entity_$(borrower_id)~iri]
+      - [fibo-fbc-dae-dbt:hasLender, cmkg:Entity_$(lender_id)~iri]
+      - [fibo-fnd-acc-cur:hasCurrency, cmkg:Currency_$(currency_code)~iri]
+      - [cmkg:currencyCode, $(currency_code), xsd:string]
+      - [cmkg:principalAmount, $(principal_amount), xsd:decimal]
+      - [cmkg:facilityStatus, $(facility_status), xsd:string]
+      - [cmkg:effectiveDate, $(effective_date), xsd:date]
+      - [fibo-fbc-fi-fi:hasMaturityDate, $(maturity_date), xsd:date]
+      - [cmkg:sourceSystem, $(source_system), xsd:string]
+
+  collaterals:
+    sources:
+      - [data/lakehouse/bronze/collaterals.parquet~parquet]
+    s: cmkg:Collateral_$(collateral_id)
+    po:
+      - [a, fibo-fbc-dae-dbt:Collateral]
+      - [cmkg:collateralType, $(collateral_type), xsd:string]
+      - [cmkg:currencyCode, $(currency_code), xsd:string]
+      - [cmkg:collateralValue, $(collateral_value), xsd:decimal]

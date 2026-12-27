@@ -1,0 +1,15 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+
+SELECT ?conflict ?entity ?attrName ?winningVal ?overriddenVal ?overriddenSource
+WHERE {
+  VALUES ?g { <urn:cmkg:graph:gold:v1.0> <urn:cmkg:graph:audit:cycles:v1.0> }
+  GRAPH ?g {
+    ?entity cmkg:hasMDMConflict ?conflict .
+    ?conflict a cmkg:MDMConflictRecord ;
+              cmkg:conflictAttribute ?attrName ;
+              cmkg:winningValue ?winningVal ;
+              cmkg:overriddenValue ?overriddenVal ;
+              cmkg:sourceSystem ?overriddenSource .
+  }
+}
+ORDER BY ?conflict

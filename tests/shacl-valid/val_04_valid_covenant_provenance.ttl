@@ -1,0 +1,15 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/val_04#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:Cov_Valid
+    a cmkg:FinancialCovenant ;
+    cmkg:metricName "NetDebtToEBITDA"^^xsd:string ;
+    cmkg:thresholdOperator "<="^^xsd:string ;
+    cmkg:thresholdValue "3.50"^^xsd:decimal ;
+    cmkg:observedValue "2.85"^^xsd:decimal ;
+    cmkg:extractionConfidence "0.96"^^xsd:decimal ;
+    prov:wasDerivedFrom <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/docs/doc_01_rheinwerk_fac01.txt> ;
+    cmkg:sourceSystem "CMKG_CovenantNLP_v1"^^xsd:string ;
+    prov:generatedAtTime "2026-12-26T12:00:00Z"^^xsd:dateTime .

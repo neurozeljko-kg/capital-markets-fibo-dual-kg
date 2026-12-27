@@ -1,0 +1,13 @@
+SENIOR SECURED TERM LOAN B AGREEMENT (FAC_07)
+Document URI: https://neurozeljko.github.io/capital-markets-fibo-dual-kg/docs/doc_03_alpine_biofuels_fac07.txt
+Borrower: Alpine BioFuels Deutschland GmbH
+Facility Reference: FAC_07
+Effective Date: 2023-11-01
+Extraction Pipeline: CMKG_CovenantNLP_v1
+
+Section 8.1 Leverage & Coverage Covenants:
+[COVENANT|id=COV_04|facility=FAC_07|borrower=Alpine BioFuels Deutschland GmbH|metric=NetDebtToEBITDA|op=<=|threshold=3.50|observed=4.20|confidence=0.97]
+Borrower shall maintain Net Debt / EBITDA <= 3.50x across all testing dates (Q4 2026 observed: 4.20x — BREACH DETECTED).
+
+[COVENANT|id=COV_05|facility=FAC_07|borrower=Alpine BioFuels Deutschland GmbH|metric=InterestCoverage|op=>=|threshold=2.50|observed=2.90|confidence=0.94]
+Borrower shall maintain Interest Coverage >= 2.50x at quarter-end (Q4 2026 observed: 2.90x).

@@ -1,0 +1,311 @@
+~id,~label,name:String,leiValue:String,facilityId:String,currencyCode:String,principalAmount:Double,isSanctioned:Bool,isGoldenRecord:Bool,graphScope:String
+Collateral_COL_01,Collateral,Collateral_COL_01,,,EUR,,,,gold
+Collateral_COL_02,Collateral,Collateral_COL_02,,,EUR,,,,gold
+Collateral_COL_03,Collateral,Collateral_COL_03,,,EUR,,,,gold
+Collateral_COL_04,Collateral,Collateral_COL_04,,,EUR,,,,gold
+Collateral_COL_05,Collateral,Collateral_COL_05,,,EUR,,,,gold
+Collateral_COL_06,Collateral,Collateral_COL_06,,,EUR,,,,gold
+Collateral_COL_07,Collateral,Collateral_COL_07,,,CHF,,,,gold
+Collateral_COL_08,Collateral,Collateral_COL_08,,,EUR,,,,gold
+Collateral_COL_09,Collateral,Collateral_COL_09,,,USD,,,,gold
+Collateral_COL_10,Collateral,Collateral_COL_10,,,USD,,,,gold
+Conflict_MDM_CONF_001,MDMConflictRecord,Conflict_MDM_CONF_001,,,,,,,gold
+Conflict_MDM_CONF_002,MDMConflictRecord,Conflict_MDM_CONF_002,,,,,,,gold
+Conflict_MDM_CONF_003,MDMConflictRecord,Conflict_MDM_CONF_003,,,,,,,gold
+Conflict_MDM_CONF_004,MDMConflictRecord,Conflict_MDM_CONF_004,,,,,,,gold
+Conflict_MDM_CONF_005,MDMConflictRecord,Conflict_MDM_CONF_005,,,,,,,gold
+Conflict_MDM_CONF_006,MDMConflictRecord,Conflict_MDM_CONF_006,,,,,,,gold
+Conflict_MDM_CONF_007,MDMConflictRecord,Conflict_MDM_CONF_007,,,,,,,gold
+Conflict_MDM_CONF_008,MDMConflictRecord,Conflict_MDM_CONF_008,,,,,,,gold
+Conflict_MDM_CONF_009,MDMConflictRecord,Conflict_MDM_CONF_009,,,,,,,gold
+Conflict_MDM_CONF_010,MDMConflictRecord,Conflict_MDM_CONF_010,,,,,,,gold
+Conflict_MDM_CONF_011,MDMConflictRecord,Conflict_MDM_CONF_011,,,,,,,gold
+Conflict_MDM_CONF_012,MDMConflictRecord,Conflict_MDM_CONF_012,,,,,,,gold
+Conflict_MDM_CONF_013,MDMConflictRecord,Conflict_MDM_CONF_013,,,,,,,gold
+Conflict_MDM_CONF_014,MDMConflictRecord,Conflict_MDM_CONF_014,,,,,,,gold
+Covenant_COV_01,FinancialCovenant,Covenant_COV_01,,,,,,,gold
+Covenant_COV_02,FinancialCovenant,Covenant_COV_02,,,,,,,gold
+Covenant_COV_03,FinancialCovenant,Covenant_COV_03,,,,,,,gold
+Covenant_COV_04,BreachedCovenant;FinancialCovenant,Covenant_COV_04,,,,,,,gold
+Covenant_COV_05,FinancialCovenant,Covenant_COV_05,,,,,,,gold
+Covenant_COV_06,BreachedCovenant;FinancialCovenant,Covenant_COV_06,,,,,,,gold
+Covenant_COV_07,FinancialCovenant,Covenant_COV_07,,,,,,,audit_cycles
+Ent_Bank,SKOSConcept,Credit Institution,,,,,,,ontology
+Ent_Fund,SKOSConcept,Investment Fund,,,,,,,ontology
+Ent_Holding,SKOSConcept,Holding Company,,,,,,,ontology
+Ent_Operating,SKOSConcept,Operating Company,,,,,,,ontology
+Ent_SPV,SKOSConcept,Special Purpose Vehicle,,,,,,,ontology
+Entity_LE_01,LegalEntity,Helvetia Private HoldCo AG,549300HELVETIA000101,,,,false,true,gold
+Entity_LE_02,LegalEntity,LuxBridge Intermediate S.a r.l.,549300LUXBRIDG000202,,,,false,true,gold
+Entity_LE_03,LegalEntity,Emerald Isle Capital DAC,549300EMERALDC000303,,,,false,true,gold
+Entity_LE_04,LegalEntity,RheinWerk Industrial GmbH,529900RHEINWRK000404,,,,false,true,gold
+Entity_LE_05,LegalEntity,EuroClear Commercial Bank AG,529900EUROCLBK000505,,,,false,true,gold
+Entity_LE_06,LegalEntity,Zurich Merchant Bank AG,549300ZURICHMB000606,,,,false,true,gold
+Entity_LE_07,LegalEntity,NordStern Logistics Holding AG,529900NORDSTRN000707,,,,false,true,gold
+Entity_LE_08,LegalEntity,NordStern Freight Operations GmbH,529900NORDOPCO000808,,,,false,true,gold
+Entity_LE_09,HighRiskCounterparty;LegalEntity;SanctionContagionRisk,NordStern Funding SPV I S.a r.l.,549300NORDSPV1000909,,,,false,true,gold
+Entity_LE_10,HighRiskCounterparty;LegalEntity;SanctionContagionRisk;SanctionedParty,Volga Trade Guarantee Holdings Ltd,549300VOLGAGUA001010,,,,true,true,gold
+Entity_LE_11,LegalEntity,Alpine BioEnergy Holding AG,549300ALPINEHD001111,,,,false,true,gold
+Entity_LE_12,HighRiskCounterparty;LegalEntity,Alpine BioFuels Deutschland GmbH,529900ALPINEBF001212,,,,false,true,gold
+Entity_LE_13,LegalEntity,Alpine Green Bond SPV DAC,549300ALPINESP001313,,,,false,true,gold
+Entity_LE_14,LegalEntity,Alpine Renewables UK Ltd,549300ALPINEUK001414,,,,false,true,gold
+Entity_LE_15,LegalEntity,Meridian Maritime Holdings PLC,549300MERIDIAN001515,,,,false,true,gold
+Entity_LE_16,HighRiskCounterparty;LegalEntity,Meridian Container Lines GmbH,529900MERIDCON001616,,,,false,true,gold
+Entity_LE_17,LegalEntity,Meridian Fleet Leasing S.a r.l.,549300MERIDFLE001717,,,,false,true,gold
+Entity_LE_18,LegalEntity,Meridian Americas Terminal Corp,549300MERIDUSA001818,,,,false,true,gold
+Entity_LE_19,LegalEntity,Sovereign Infra Fund SCSp,549300SOVINFRA001919,,,,false,true,gold
+Entity_LE_20,LegalEntity,Atlantic Credit Partners LP,549300ATLANTIC002020,,,,false,true,gold
+Entity_LE_21,LegalEntity,Cygnus Offshore Holdings Ltd,549300CYGNUSOF002121,,,,false,true,audit_cycles
+Entity_LE_22,LegalEntity,Vega Structured Finance S.a r.l.,549300VEGASTRU002222,,,,false,true,audit_cycles
+Entity_LE_23,LegalEntity,Orion Asset Management AG,549300ORIONASM002323,,,,false,true,audit_cycles
+Entity_LE_24,LegalEntity,OverSubscribed Ventures GmbH,529900OVERSUBS002424,,,,false,,quarantine
+Entity_LE_25,LegalEntity,Dormant Shell Trading Ltd,INVALID-LEI-999,,,,false,,quarantine
+ExtID_BIC_LE_01,ExternalIdentifier,HELVCHZZ,,,,,,,gold
+ExtID_BIC_LE_02,ExternalIdentifier,LUXBLULL,,,,,,,gold
+ExtID_BIC_LE_03,ExternalIdentifier,EMERIED2,,,,,,,gold
+ExtID_BIC_LE_04,ExternalIdentifier,RHEIDEFF,,,,,,,gold
+ExtID_BIC_LE_05,ExternalIdentifier,ECLBDEFF,,,,,,,gold
+ExtID_BIC_LE_06,ExternalIdentifier,ZMBKCHZZ,,,,,,,gold
+ExtID_BIC_LE_07,ExternalIdentifier,NSTLDEHH,,,,,,,gold
+ExtID_BIC_LE_08,ExternalIdentifier,NSOPDEHH,,,,,,,gold
+ExtID_BIC_LE_09,ExternalIdentifier,NSSPLULL,,,,,,,gold
+ExtID_BIC_LE_10,ExternalIdentifier,VOLGGB2L,,,,,,,gold
+ExtID_BIC_LE_11,ExternalIdentifier,ALPBCHZZ,,,,,,,gold
+ExtID_BIC_LE_12,ExternalIdentifier,ALBFDEMM,,,,,,,gold
+ExtID_BIC_LE_13,ExternalIdentifier,ALGPIED2,,,,,,,gold
+ExtID_BIC_LE_14,ExternalIdentifier,ALUKGB2L,,,,,,,gold
+ExtID_BIC_LE_15,ExternalIdentifier,MERIGB2L,,,,,,,gold
+ExtID_BIC_LE_16,ExternalIdentifier,MCOLDEHH,,,,,,,gold
+ExtID_BIC_LE_17,ExternalIdentifier,MFLELULL,,,,,,,gold
+ExtID_BIC_LE_18,ExternalIdentifier,MUSAUS33,,,,,,,gold
+ExtID_BIC_LE_19,ExternalIdentifier,SOVILULL,,,,,,,gold
+ExtID_BIC_LE_20,ExternalIdentifier,ATCPUS33,,,,,,,gold
+ExtID_BIC_LE_21,ExternalIdentifier,CYGNGB2L,,,,,,,audit_cycles
+ExtID_BIC_LE_22,ExternalIdentifier,VEGALULL,,,,,,,audit_cycles
+ExtID_BIC_LE_23,ExternalIdentifier,ORIOCHZZ,,,,,,,audit_cycles
+ExtID_BIC_LE_24,ExternalIdentifier,OVSVDEFF,,,,,,,quarantine
+ExtID_BIC_LE_25,ExternalIdentifier,DORMGB2L,,,,,,,quarantine
+ExtID_CRM_001,ExternalIdentifier,CRM_001,,,,,,,gold
+ExtID_CRM_002,ExternalIdentifier,CRM_002,,,,,,,gold
+ExtID_CRM_003,ExternalIdentifier,CRM_003,,,,,,,gold
+ExtID_CRM_004,ExternalIdentifier,CRM_004,,,,,,,gold
+ExtID_CRM_005,ExternalIdentifier,CRM_005,,,,,,,gold
+ExtID_CRM_006,ExternalIdentifier,CRM_006,,,,,,,gold
+ExtID_CRM_007,ExternalIdentifier,CRM_007,,,,,,,gold
+ExtID_CRM_008,ExternalIdentifier,CRM_008,,,,,,,gold
+ExtID_CRM_009,ExternalIdentifier,CRM_009,,,,,,,gold
+ExtID_CRM_010,ExternalIdentifier,CRM_010,,,,,,,gold
+ExtID_CRM_011,ExternalIdentifier,CRM_011,,,,,,,gold
+ExtID_CRM_012,ExternalIdentifier,CRM_012,,,,,,,gold
+ExtID_LEI_LE_01,ExternalIdentifier,549300HELVETIA000101,,,,,,,gold
+ExtID_LEI_LE_02,ExternalIdentifier,549300LUXBRIDG000202,,,,,,,gold
+ExtID_LEI_LE_03,ExternalIdentifier,549300EMERALDC000303,,,,,,,gold
+ExtID_LEI_LE_04,ExternalIdentifier,529900RHEINWRK000404,,,,,,,gold
+ExtID_LEI_LE_05,ExternalIdentifier,529900EUROCLBK000505,,,,,,,gold
+ExtID_LEI_LE_06,ExternalIdentifier,549300ZURICHMB000606,,,,,,,gold
+ExtID_LEI_LE_07,ExternalIdentifier,529900NORDSTRN000707,,,,,,,gold
+ExtID_LEI_LE_08,ExternalIdentifier,529900NORDOPCO000808,,,,,,,gold
+ExtID_LEI_LE_09,ExternalIdentifier,549300NORDSPV1000909,,,,,,,gold
+ExtID_LEI_LE_10,ExternalIdentifier,549300VOLGAGUA001010,,,,,,,gold
+ExtID_LEI_LE_11,ExternalIdentifier,549300ALPINEHD001111,,,,,,,gold
+ExtID_LEI_LE_12,ExternalIdentifier,529900ALPINEBF001212,,,,,,,gold
+ExtID_LEI_LE_13,ExternalIdentifier,549300ALPINESP001313,,,,,,,gold
+ExtID_LEI_LE_14,ExternalIdentifier,549300ALPINEUK001414,,,,,,,gold
+ExtID_LEI_LE_15,ExternalIdentifier,549300MERIDIAN001515,,,,,,,gold
+ExtID_LEI_LE_16,ExternalIdentifier,529900MERIDCON001616,,,,,,,gold
+ExtID_LEI_LE_17,ExternalIdentifier,549300MERIDFLE001717,,,,,,,gold
+ExtID_LEI_LE_18,ExternalIdentifier,549300MERIDUSA001818,,,,,,,gold
+ExtID_LEI_LE_19,ExternalIdentifier,549300SOVINFRA001919,,,,,,,gold
+ExtID_LEI_LE_20,ExternalIdentifier,549300ATLANTIC002020,,,,,,,gold
+ExtID_LEI_LE_21,ExternalIdentifier,549300CYGNUSOF002121,,,,,,,audit_cycles
+ExtID_LEI_LE_22,ExternalIdentifier,549300VEGASTRU002222,,,,,,,audit_cycles
+ExtID_LEI_LE_23,ExternalIdentifier,549300ORIONASM002323,,,,,,,audit_cycles
+ExtID_LEI_LE_24,ExternalIdentifier,529900OVERSUBS002424,,,,,,,quarantine
+ExtID_LEI_LE_25,ExternalIdentifier,INVALID-LEI-999,,,,,,,quarantine
+Facility_FAC_01,CreditFacility,RheinWerk Senior Term Loan A,,FAC_01,EUR,25000000.0,,,gold
+Facility_FAC_02,CreditFacility,RheinWerk Working Capital RCF,,FAC_02,EUR,12000000.0,,,gold
+Facility_FAC_03,CreditFacility,Emerald Isle Structured Bridge Loan,,FAC_03,EUR,15000000.0,,,gold
+Facility_FAC_04,CreditFacility,NordStern Fleet Capex Term Loan,,FAC_04,EUR,20000000.0,,,gold
+Facility_FAC_05,CreditFacility,NordStern SPV Structured Facility,,FAC_05,EUR,18000000.0,,,gold
+Facility_FAC_06,CreditFacility,NordStern HoldCo Liquidity Line,,FAC_06,EUR,4500000.0,,,gold
+Facility_FAC_07,BreachedFacility;CreditFacility,Alpine BioFuels Senior Secured TLB,,FAC_07,EUR,30000000.0,,,gold
+Facility_FAC_08,CreditFacility,Alpine Green SPV Note Facility,,FAC_08,CHF,14000000.0,,,gold
+Facility_FAC_09,CreditFacility,Alpine Renewables UK RCF,,FAC_09,GBP,8000000.0,,,gold
+Facility_FAC_10,BreachedFacility;CreditFacility,Meridian Container Syndicated Loan,,FAC_10,EUR,35000000.0,,,gold
+Facility_FAC_11,CreditFacility,Meridian Fleet SPV Vessel Finance,,FAC_11,USD,22000000.0,,,gold
+Facility_FAC_12,CreditFacility,Meridian Americas Port Revolver,,FAC_12,USD,16000000.0,,,gold
+Facility_FAC_13,CreditFacility,Meridian HoldCo Cash Buffer,,FAC_13,GBP,3500000.0,,,gold
+Facility_FAC_14,CreditFacility,Vega SPV Cross-Border Liquidity,,FAC_14,CHF,9000000.0,,,audit_cycles
+Facility_FAC_15,CreditFacility,Dormant Shell Legacy Bridge,,FAC_15,EUR,6000000.0,,,quarantine
+Group_GRP_01,CorporateGroup,RheinWerk Industrial Group,,,,,,,gold
+Group_GRP_02,CorporateGroup,NordStern Logistics Group,,,,,,,gold
+Group_GRP_03,CorporateGroup,Alpine BioEnergy Group,,,,,,,gold
+Group_GRP_04,CorporateGroup,Meridian Maritime Group,,,,,,,gold
+Group_GRP_05,CorporateGroup,Cygnus Structured Group,,,,,,,gold
+Holding_EH_01,EquityHolding,Holding_EH_01,,,,,,,gold
+Holding_EH_02,EquityHolding,Holding_EH_02,,,,,,,gold
+Holding_EH_03,EquityHolding,Holding_EH_03,,,,,,,gold
+Holding_EH_04,EquityHolding,Holding_EH_04,,,,,,,gold
+Holding_EH_05,EquityHolding,Holding_EH_05,,,,,,,gold
+Holding_EH_06,EquityHolding,Holding_EH_06,,,,,,,gold
+Holding_EH_07,EquityHolding,Holding_EH_07,,,,,,,gold
+Holding_EH_08,EquityHolding,Holding_EH_08,,,,,,,gold
+Holding_EH_09,EquityHolding,Holding_EH_09,,,,,,,gold
+Holding_EH_10,EquityHolding,Holding_EH_10,,,,,,,gold
+Holding_EH_11,EquityHolding,Holding_EH_11,,,,,,,gold
+Holding_EH_12,EquityHolding,Holding_EH_12,,,,,,,gold
+Holding_EH_13,EquityHolding,Holding_EH_13,,,,,,,gold
+Holding_EH_14,EquityHolding,Holding_EH_14,,,,,,,gold
+Holding_EH_15,EquityHolding,Holding_EH_15,,,,,,,gold
+Holding_EH_16,EquityHolding,Holding_EH_16,,,,,,,gold
+Holding_EH_17,EquityHolding,Holding_EH_17,,,,,,,gold
+Holding_EH_18,EquityHolding,Holding_EH_18,,,,,,,gold
+Holding_EH_19,EquityHolding,Holding_EH_19,,,,,,,gold
+Holding_EH_20,EquityHolding,Holding_EH_20,,,,,,,gold
+Holding_EH_21,EquityHolding,Holding_EH_21,,,,,,,gold
+Holding_EH_22,EquityHolding,Holding_EH_22,,,,,,,gold
+Holding_EH_23,EquityHolding,Holding_EH_23,,,,,,,gold
+Holding_EH_24,EquityHolding,Holding_EH_24,,,,,,,gold
+Holding_EH_25,EquityHolding,Holding_EH_25,,,,,,,gold
+Holding_EH_26,EquityHolding,Holding_EH_26,,,,,,,gold
+Holding_EH_27,EquityHolding,Holding_EH_27,,,,,,,gold
+Holding_EH_28,EquityHolding,Holding_EH_28,,,,,,,gold
+Holding_EH_29,EquityHolding,Holding_EH_29,,,,,,,gold
+Holding_EH_30,EquityHolding,Holding_EH_30,,,,,,,gold
+Holding_EH_31,EquityHolding,Holding_EH_31,,,,,,,audit_cycles
+Holding_EH_32,EquityHolding,Holding_EH_32,,,,,,,audit_cycles
+Holding_EH_33,EquityHolding,Holding_EH_33,,,,,,,audit_cycles
+Holding_EH_34,EquityHolding,Holding_EH_34,,,,,,,quarantine
+Holding_EH_35,EquityHolding,Holding_EH_35,,,,,,,quarantine
+Inst_CommonShare,SKOSConcept,Common Share,,,,,,,ontology
+Inst_Debt,SKOSConcept,Debt Instrument,,,,,,,ontology
+Inst_Equity,SKOSConcept,Equity Instrument,,,,,,,ontology
+Inst_RCF,SKOSConcept,Revolving Credit Facility,,,,,,,ontology
+Inst_TermLoan,SKOSConcept,Term Loan Facility,,,,,,,ontology
+Jur_CH,SKOSConcept,Switzerland,,,,,,,ontology
+Jur_DE,SKOSConcept,Germany,,,,,,,ontology
+Jur_EU,SKOSConcept,European Union,,,,,,,ontology
+Jur_GLOBAL,SKOSConcept,Global,,,,,,,ontology
+Jur_IE,SKOSConcept,Ireland,,,,,,,ontology
+Jur_LU,SKOSConcept,Luxembourg,,,,,,,ontology
+Jur_UK,SKOSConcept,United Kingdom,,,,,,,ontology
+Jur_US,SKOSConcept,United States,,,,,,,ontology
+Person_NP_01,NaturalPerson,Dr. Heinrich Vogel,,,,,false,,gold
+Person_NP_02,NaturalPerson,Elena Rossi,,,,,false,,gold
+Person_NP_03,NaturalPerson,Markus Weber,,,,,false,,gold
+Person_NP_04,NaturalPerson,Claire Dubois,,,,,false,,gold
+Person_NP_05,NaturalPerson,Arthur Pendelton,,,,,false,,gold
+Person_NP_06,NaturalPerson,Sofia Lindqvist,,,,,false,,gold
+Person_NP_07,NaturalPerson,Lukas Meyer,,,,,false,,gold
+Person_NP_08,NaturalPerson,Hannah Kowalski,,,,,false,,gold
+Person_NP_09,NaturalPerson;SanctionedParty,Viktor Morozov,,,,,true,,gold
+Person_NP_10,NaturalPerson,David Sterling,,,,,false,,gold
+Person_NP_11,NaturalPerson,Nadia Benali,,,,,false,,gold
+Person_NP_12,NaturalPerson,Thomas Richter,,,,,false,,gold
+Role_Borrower_FAC_01,BorrowerRole;Role,Role_Borrower_FAC_01,,,,,,,gold
+Role_Borrower_FAC_02,BorrowerRole;Role,Role_Borrower_FAC_02,,,,,,,gold
+Role_Borrower_FAC_03,BorrowerRole;Role,Role_Borrower_FAC_03,,,,,,,gold
+Role_Borrower_FAC_04,BorrowerRole;Role,Role_Borrower_FAC_04,,,,,,,gold
+Role_Borrower_FAC_05,BorrowerRole;Role,Role_Borrower_FAC_05,,,,,,,gold
+Role_Borrower_FAC_06,BorrowerRole;Role,Role_Borrower_FAC_06,,,,,,,gold
+Role_Borrower_FAC_07,BorrowerRole;Role,Role_Borrower_FAC_07,,,,,,,gold
+Role_Borrower_FAC_08,BorrowerRole;Role,Role_Borrower_FAC_08,,,,,,,gold
+Role_Borrower_FAC_09,BorrowerRole;Role,Role_Borrower_FAC_09,,,,,,,gold
+Role_Borrower_FAC_10,BorrowerRole;Role,Role_Borrower_FAC_10,,,,,,,gold
+Role_Borrower_FAC_11,BorrowerRole;Role,Role_Borrower_FAC_11,,,,,,,gold
+Role_Borrower_FAC_12,BorrowerRole;Role,Role_Borrower_FAC_12,,,,,,,gold
+Role_Borrower_FAC_13,BorrowerRole;Role,Role_Borrower_FAC_13,,,,,,,gold
+Role_Borrower_FAC_14,BorrowerRole;Role,Role_Borrower_FAC_14,,,,,,,audit_cycles
+Role_Borrower_FAC_15,BorrowerRole;Role,Role_Borrower_FAC_15,,,,,,,quarantine
+Role_Guarantor_FAC_01,GuarantorRole;Role,Role_Guarantor_FAC_01,,,,,,,gold
+Role_Guarantor_FAC_02,GuarantorRole;Role,Role_Guarantor_FAC_02,,,,,,,gold
+Role_Guarantor_FAC_03,GuarantorRole;Role,Role_Guarantor_FAC_03,,,,,,,gold
+Role_Guarantor_FAC_04,GuarantorRole;Role,Role_Guarantor_FAC_04,,,,,,,gold
+Role_Guarantor_FAC_05,GuarantorRole;Role,Role_Guarantor_FAC_05,,,,,,,gold
+Role_Guarantor_FAC_07,GuarantorRole;Role,Role_Guarantor_FAC_07,,,,,,,gold
+Role_Guarantor_FAC_08,GuarantorRole;Role,Role_Guarantor_FAC_08,,,,,,,gold
+Role_Guarantor_FAC_09,GuarantorRole;Role,Role_Guarantor_FAC_09,,,,,,,gold
+Role_Guarantor_FAC_10,GuarantorRole;Role,Role_Guarantor_FAC_10,,,,,,,gold
+Role_Guarantor_FAC_11,GuarantorRole;Role,Role_Guarantor_FAC_11,,,,,,,gold
+Role_Guarantor_FAC_12,GuarantorRole;Role,Role_Guarantor_FAC_12,,,,,,,gold
+Role_Guarantor_FAC_14,GuarantorRole;Role,Role_Guarantor_FAC_14,,,,,,,audit_cycles
+Role_Lender_FAC_01,LenderRole;Role,Role_Lender_FAC_01,,,,,,,gold
+Role_Lender_FAC_02,LenderRole;Role,Role_Lender_FAC_02,,,,,,,gold
+Role_Lender_FAC_03,LenderRole;Role,Role_Lender_FAC_03,,,,,,,gold
+Role_Lender_FAC_04,LenderRole;Role,Role_Lender_FAC_04,,,,,,,gold
+Role_Lender_FAC_05,LenderRole;Role,Role_Lender_FAC_05,,,,,,,gold
+Role_Lender_FAC_06,LenderRole;Role,Role_Lender_FAC_06,,,,,,,gold
+Role_Lender_FAC_07,LenderRole;Role,Role_Lender_FAC_07,,,,,,,gold
+Role_Lender_FAC_08,LenderRole;Role,Role_Lender_FAC_08,,,,,,,gold
+Role_Lender_FAC_09,LenderRole;Role,Role_Lender_FAC_09,,,,,,,gold
+Role_Lender_FAC_10,LenderRole;Role,Role_Lender_FAC_10,,,,,,,gold
+Role_Lender_FAC_11,LenderRole;Role,Role_Lender_FAC_11,,,,,,,gold
+Role_Lender_FAC_12,LenderRole;Role,Role_Lender_FAC_12,,,,,,,gold
+Role_Lender_FAC_13,LenderRole;Role,Role_Lender_FAC_13,,,,,,,gold
+Role_Lender_FAC_14,LenderRole;Role,Role_Lender_FAC_14,,,,,,,audit_cycles
+Role_Lender_FAC_15,LenderRole;Role,Role_Lender_FAC_15,,,,,,,quarantine
+Role_Shareholder_EH_01,Role;ShareholderRole,Role_Shareholder_EH_01,,,,,,,gold
+Role_Shareholder_EH_02,Role;ShareholderRole,Role_Shareholder_EH_02,,,,,,,gold
+Role_Shareholder_EH_03,Role;ShareholderRole,Role_Shareholder_EH_03,,,,,,,gold
+Role_Shareholder_EH_04,Role;ShareholderRole,Role_Shareholder_EH_04,,,,,,,gold
+Role_Shareholder_EH_05,Role;ShareholderRole,Role_Shareholder_EH_05,,,,,,,gold
+Role_Shareholder_EH_06,Role;ShareholderRole,Role_Shareholder_EH_06,,,,,,,gold
+Role_Shareholder_EH_07,Role;ShareholderRole,Role_Shareholder_EH_07,,,,,,,gold
+Role_Shareholder_EH_08,Role;ShareholderRole,Role_Shareholder_EH_08,,,,,,,gold
+Role_Shareholder_EH_09,Role;ShareholderRole,Role_Shareholder_EH_09,,,,,,,gold
+Role_Shareholder_EH_10,Role;ShareholderRole,Role_Shareholder_EH_10,,,,,,,gold
+Role_Shareholder_EH_11,Role;ShareholderRole,Role_Shareholder_EH_11,,,,,,,gold
+Role_Shareholder_EH_12,Role;ShareholderRole,Role_Shareholder_EH_12,,,,,,,gold
+Role_Shareholder_EH_13,Role;ShareholderRole,Role_Shareholder_EH_13,,,,,,,gold
+Role_Shareholder_EH_14,Role;ShareholderRole,Role_Shareholder_EH_14,,,,,,,gold
+Role_Shareholder_EH_15,Role;ShareholderRole,Role_Shareholder_EH_15,,,,,,,gold
+Role_Shareholder_EH_16,Role;ShareholderRole,Role_Shareholder_EH_16,,,,,,,gold
+Role_Shareholder_EH_17,Role;ShareholderRole,Role_Shareholder_EH_17,,,,,,,gold
+Role_Shareholder_EH_18,Role;ShareholderRole,Role_Shareholder_EH_18,,,,,,,gold
+Role_Shareholder_EH_19,Role;ShareholderRole,Role_Shareholder_EH_19,,,,,,,gold
+Role_Shareholder_EH_20,Role;ShareholderRole,Role_Shareholder_EH_20,,,,,,,gold
+Role_Shareholder_EH_21,Role;ShareholderRole,Role_Shareholder_EH_21,,,,,,,gold
+Role_Shareholder_EH_22,Role;ShareholderRole,Role_Shareholder_EH_22,,,,,,,gold
+Role_Shareholder_EH_23,Role;ShareholderRole,Role_Shareholder_EH_23,,,,,,,gold
+Role_Shareholder_EH_24,Role;ShareholderRole,Role_Shareholder_EH_24,,,,,,,gold
+Role_Shareholder_EH_25,Role;ShareholderRole,Role_Shareholder_EH_25,,,,,,,gold
+Role_Shareholder_EH_26,Role;ShareholderRole,Role_Shareholder_EH_26,,,,,,,gold
+Role_Shareholder_EH_27,Role;ShareholderRole,Role_Shareholder_EH_27,,,,,,,gold
+Role_Shareholder_EH_28,Role;ShareholderRole,Role_Shareholder_EH_28,,,,,,,gold
+Role_Shareholder_EH_29,Role;ShareholderRole,Role_Shareholder_EH_29,,,,,,,gold
+Role_Shareholder_EH_30,Role;ShareholderRole,Role_Shareholder_EH_30,,,,,,,gold
+Role_Shareholder_EH_31,Role;ShareholderRole,Role_Shareholder_EH_31,,,,,,,audit_cycles
+Role_Shareholder_EH_32,Role;ShareholderRole,Role_Shareholder_EH_32,,,,,,,audit_cycles
+Role_Shareholder_EH_33,Role;ShareholderRole,Role_Shareholder_EH_33,,,,,,,audit_cycles
+Role_Shareholder_EH_34,Role;ShareholderRole,Role_Shareholder_EH_34,,,,,,,quarantine
+Role_Shareholder_EH_35,Role;ShareholderRole,Role_Shareholder_EH_35,,,,,,,quarantine
+Role_UBO_001,Role;UltimateBeneficialOwnerRole,Role_UBO_001,,,,,,,gold
+Role_UBO_002,Role;UltimateBeneficialOwnerRole,Role_UBO_002,,,,,,,gold
+Role_UBO_003,Role;UltimateBeneficialOwnerRole,Role_UBO_003,,,,,,,gold
+Role_UBO_004,Role;UltimateBeneficialOwnerRole,Role_UBO_004,,,,,,,gold
+Role_UBO_005,Role;UltimateBeneficialOwnerRole,Role_UBO_005,,,,,,,gold
+Role_UBO_006,Role;UltimateBeneficialOwnerRole,Role_UBO_006,,,,,,,gold
+Role_UBO_007,Role;UltimateBeneficialOwnerRole,Role_UBO_007,,,,,,,gold
+Role_UBO_008,Role;UltimateBeneficialOwnerRole,Role_UBO_008,,,,,,,gold
+Role_UBO_009,Role;UltimateBeneficialOwnerRole,Role_UBO_009,,,,,,,gold
+Role_UBO_010,Role;UltimateBeneficialOwnerRole,Role_UBO_010,,,,,,,gold
+Role_UBO_011,Role;UltimateBeneficialOwnerRole,Role_UBO_011,,,,,,,gold
+Role_UBO_012,Role;UltimateBeneficialOwnerRole,Role_UBO_012,,,,,,,gold
+Role_UBO_013,Role;UltimateBeneficialOwnerRole,Role_UBO_013,,,,,,,gold
+Role_UBO_014,Role;UltimateBeneficialOwnerRole,Role_UBO_014,,,,,,,gold
+Role_UBO_015,Role;UltimateBeneficialOwnerRole,Role_UBO_015,,,,,,,gold
+Role_UBO_016,Role;UltimateBeneficialOwnerRole,Role_UBO_016,,,,,,,gold
+Role_UBO_017,Role;UltimateBeneficialOwnerRole,Role_UBO_017,,,,,,,gold
+Role_UBO_018,Role;UltimateBeneficialOwnerRole,Role_UBO_018,,,,,,,gold
+Role_UBO_019,Role;UltimateBeneficialOwnerRole,Role_UBO_019,,,,,,,gold
+Role_UBO_020,Role;UltimateBeneficialOwnerRole,Role_UBO_020,,,,,,,gold
+Role_UBO_021,Role;UltimateBeneficialOwnerRole,Role_UBO_021,,,,,,,gold
+Role_UBO_022,Role;UltimateBeneficialOwnerRole,Role_UBO_022,,,,,,,gold
+Role_UBO_023,Role;UltimateBeneficialOwnerRole,Role_UBO_023,,,,,,,gold
+Role_UBO_024,Role;UltimateBeneficialOwnerRole,Role_UBO_024,,,,,,,gold
+Role_UBO_025,Role;UltimateBeneficialOwnerRole,Role_UBO_025,,,,,,,gold
+Role_UBO_026,Role;UltimateBeneficialOwnerRole,Role_UBO_026,,,,,,,gold
+Role_UBO_027,Role;UltimateBeneficialOwnerRole,Role_UBO_027,,,,,,,gold
+Status_Active,SKOSConcept,Active,,,,,,,ontology
+Status_Dissolved,SKOSConcept,Dissolved,,,,,,,ontology
+Status_InLiquidation,SKOSConcept,In Liquidation,,,,,,,ontology

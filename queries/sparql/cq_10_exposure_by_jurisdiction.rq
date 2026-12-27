@@ -1,0 +1,30 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?jurNotation (COUNT(DISTINCT ?facility) AS ?facilityCount)
+       (ROUND(SUM(xsd:decimal(?amt) * ?fxRate) * 100.0) / 100.0 AS ?totalExposureEur)
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?facility a cmkg:CreditFacility ;
+              cmkg:facilityStatus ?status ;
+              fibo-fbc-dae-dbt:hasBorrower ?borrower ;
+              cmkg:currencyCode ?cc ;
+              cmkg:principalAmount ?amt .
+    ?borrower cmkg:hasJurisdiction ?jur .
+    FILTER (LCASE(STR(?status)) = "active")
+  }
+  GRAPH <urn:cmkg:graph:ontology:v1.0> {
+    ?jur skos:notation ?jurNotation .
+  }
+  VALUES (?curr ?fxRate) {
+    ("EUR" 1.00)
+    ("USD" 0.92)
+    ("GBP" 1.17)
+    ("CHF" 1.06)
+  }
+  FILTER (STR(?cc) = STR(?curr))
+}
+GROUP BY ?jurNotation
+ORDER BY DESC(?totalExposureEur) ?jurNotation

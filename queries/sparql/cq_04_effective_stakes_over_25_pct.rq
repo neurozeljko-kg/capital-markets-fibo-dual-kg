@@ -1,0 +1,74 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?person ?target (ROUND(SUM(?pathPct) * 100.0) / 100.0 AS ?effectiveStakePct)
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    {
+      ?person a fibo-fnd-aap-ppl:NaturalPerson .
+      ?h1 cmkg:hasHolder ?person ;
+          cmkg:holdsShareInEntity ?target ;
+          cmkg:ownershipPercentage ?p1 .
+      FILTER NOT EXISTS { ?h1 cmkg:terminationDate ?t1 . }
+      BIND(xsd:decimal(?p1) AS ?pathPct)
+    }
+    UNION
+    {
+      ?person a fibo-fnd-aap-ppl:NaturalPerson .
+      ?h1 cmkg:hasHolder ?person ;
+          cmkg:holdsShareInEntity ?e1 ;
+          cmkg:ownershipPercentage ?p1 .
+      ?h2 cmkg:hasHolder ?e1 ;
+          cmkg:holdsShareInEntity ?target ;
+          cmkg:ownershipPercentage ?p2 .
+      FILTER (?e1 != ?target)
+      FILTER NOT EXISTS { ?h1 cmkg:terminationDate ?t1 . }
+      FILTER NOT EXISTS { ?h2 cmkg:terminationDate ?t2 . }
+      BIND((xsd:decimal(?p1) * xsd:decimal(?p2) / 100.0) AS ?pathPct)
+    }
+    UNION
+    {
+      ?person a fibo-fnd-aap-ppl:NaturalPerson .
+      ?h1 cmkg:hasHolder ?person ;
+          cmkg:holdsShareInEntity ?e1 ;
+          cmkg:ownershipPercentage ?p1 .
+      ?h2 cmkg:hasHolder ?e1 ;
+          cmkg:holdsShareInEntity ?e2 ;
+          cmkg:ownershipPercentage ?p2 .
+      ?h3 cmkg:hasHolder ?e2 ;
+          cmkg:holdsShareInEntity ?target ;
+          cmkg:ownershipPercentage ?p3 .
+      FILTER (?e1 != ?e2 && ?e2 != ?target && ?e1 != ?target)
+      FILTER NOT EXISTS { ?h1 cmkg:terminationDate ?t1 . }
+      FILTER NOT EXISTS { ?h2 cmkg:terminationDate ?t2 . }
+      FILTER NOT EXISTS { ?h3 cmkg:terminationDate ?t3 . }
+      BIND((xsd:decimal(?p1) * xsd:decimal(?p2) * xsd:decimal(?p3) / 10000.0) AS ?pathPct)
+    }
+    UNION
+    {
+      ?person a fibo-fnd-aap-ppl:NaturalPerson .
+      ?h1 cmkg:hasHolder ?person ;
+          cmkg:holdsShareInEntity ?e1 ;
+          cmkg:ownershipPercentage ?p1 .
+      ?h2 cmkg:hasHolder ?e1 ;
+          cmkg:holdsShareInEntity ?e2 ;
+          cmkg:ownershipPercentage ?p2 .
+      ?h3 cmkg:hasHolder ?e2 ;
+          cmkg:holdsShareInEntity ?e3 ;
+          cmkg:ownershipPercentage ?p3 .
+      ?h4 cmkg:hasHolder ?e3 ;
+          cmkg:holdsShareInEntity ?target ;
+          cmkg:ownershipPercentage ?p4 .
+      FILTER (?e1 != ?e2 && ?e1 != ?e3 && ?e1 != ?target && ?e2 != ?e3 && ?e2 != ?target && ?e3 != ?target)
+      FILTER NOT EXISTS { ?h1 cmkg:terminationDate ?t1 . }
+      FILTER NOT EXISTS { ?h2 cmkg:terminationDate ?t2 . }
+      FILTER NOT EXISTS { ?h3 cmkg:terminationDate ?t3 . }
+      FILTER NOT EXISTS { ?h4 cmkg:terminationDate ?t4 . }
+      BIND((xsd:decimal(?p1) * xsd:decimal(?p2) * xsd:decimal(?p3) * xsd:decimal(?p4) / 1000000.0) AS ?pathPct)
+    }
+  }
+}
+GROUP BY ?person ?target
+HAVING (SUM(?pathPct) > 25.0)
+ORDER BY ?person ?target

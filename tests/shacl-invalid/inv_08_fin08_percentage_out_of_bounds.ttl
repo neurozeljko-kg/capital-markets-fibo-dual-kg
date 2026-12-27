@@ -1,0 +1,9 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_08#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Holding_BadPercentages
+    a cmkg:EquityHolding ;
+    cmkg:ownershipPercentage "0.0"^^xsd:decimal ;
+    cmkg:votingRightsPercentage "105.0"^^xsd:decimal ;
+    cmkg:effectiveDate "2024-01-01"^^xsd:date .

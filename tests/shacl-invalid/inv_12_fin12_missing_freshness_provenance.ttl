@@ -1,0 +1,10 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_12#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:Cov_MissingFreshness
+    a cmkg:FinancialCovenant ;
+    prov:wasDerivedFrom <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/docs/doc_01_rheinwerk_fac01.txt> ;
+    cmkg:extractionConfidence "0.95"^^xsd:decimal ;
+    cmkg:thresholdValue "3.50"^^xsd:decimal .

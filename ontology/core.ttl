@@ -1,0 +1,465 @@
+@prefix : <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix fibo-fnd-aap-agt: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/Agents/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-agr-agr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/> .
+@prefix fibo-fnd-arr-id: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/IdentifiersAndIndices/> .
+@prefix fibo-fnd-dt-fd: <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/> .
+@prefix fibo-fnd-oac-ctl: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix fibo-fnd-pty-pty: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+@prefix fibo-fnd-pty-rl: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+@prefix fibo-fnd-rel-rel: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-be-oac-cctl: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+@prefix fibo-be-oac-cown: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-loan-ln-ln: <https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology/1.0.0> ;
+    owl:imports <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/fibo-mireot/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:created "2026-12-26T00:00:00Z"^^xsd:dateTime ;
+    dcterms:creator "Željko Popov" ;
+    rdfs:label "Capital Markets FIBO Dual-KG Core Ontology"@en ;
+    rdfs:comment "Domain T-Box modeling autonomous entities vs. roles, n-ary temporal equity holdings, credit facilities, covenants, MDM external identifiers without owl:sameAs, survivorship audit records, and inferred risk classes."@en .
+
+#################################################################
+#    Minimal SKOS Declarations (keeps core.ttl OWL 2 DL clean)
+#################################################################
+
+skos:Concept rdf:type owl:Class .
+
+#################################################################
+#    Core Domain Classes
+#################################################################
+
+# --- Role Specializations (Autonomous Entity vs. Role Pattern) ---
+cmkg:ShareholderRole
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-be-oac-cctl:Shareholder ;
+    rdfs:label "Shareholder Role"@en .
+
+cmkg:IssuerRole
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-rl:AgentInRole ;
+    rdfs:label "Issuer Role"@en .
+
+cmkg:BorrowerRole
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fbc-dae-dbt:Borrower ;
+    rdfs:label "Borrower Role"@en .
+
+cmkg:LenderRole
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fbc-dae-dbt:Lender ;
+    rdfs:label "Lender Role"@en .
+
+cmkg:GuarantorRole
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fbc-dae-dbt:Guarantor ;
+    rdfs:label "Guarantor Role"@en .
+
+cmkg:UltimateBeneficialOwnerRole
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-be-oac-cctl:BeneficialOwner ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty fibo-fnd-pty-rl:isPlayedBy ;
+                      owl:allValuesFrom fibo-fnd-aap-ppl:NaturalPerson
+                    ] ;
+    rdfs:label "Ultimate Beneficial Owner Role"@en ;
+    rdfs:comment "Only a NaturalPerson may play an UltimateBeneficialOwnerRole; asserting a LegalEntity triggers an OWL 2 DL contradiction."@en .
+
+# --- N-ary Temporal Ownership ---
+cmkg:EquityHolding
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-be-oac-cown:Shareholding ;
+    rdfs:label "Equity Holding"@en ;
+    rdfs:comment "N-ary reified shareholding capturing holder, target legal entity, capital %, voting rights %, share class, and effective/termination dates."@en .
+
+# --- Credit, Covenants, MDM Identifiers & Groups ---
+cmkg:CreditFacility
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-loan-ln-ln:CreditFacility ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty fibo-fnd-acc-cur:hasCurrency ;
+                      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                      owl:onClass fibo-fnd-acc-cur:Currency
+                    ] ;
+    rdfs:label "CMKG Credit Facility"@en ;
+    rdfs:comment "Corporate lending facility requiring at least one ISO 4217 currency link."@en .
+
+cmkg:FinancialCovenant
+    rdf:type owl:Class ;
+    rdfs:label "Financial Covenant"@en ;
+    rdfs:comment "Contractual financial ratio or maintenance obligation extracted from credit agreements or prospectuses."@en .
+
+cmkg:ExternalIdentifier
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-arr-id:Identifier ;
+    rdfs:label "External Identifier"@en ;
+    rdfs:comment "Source-tagged identifier (LEI, ISIN, BIC, CRM ID) linked to one canonical party without owl:sameAs."@en .
+
+cmkg:MDMConflictRecord
+    rdf:type owl:Class ;
+    rdfs:label "MDM Attribute Conflict Record"@en ;
+    rdfs:comment "Audit record capturing cross-source attribute disagreements resolved by MDM survivorship priority."@en .
+
+cmkg:CorporateGroup
+    rdf:type owl:Class ;
+    rdfs:label "Corporate Group"@en ;
+    rdfs:comment "Parent-level risk aggregation unit grouping a holding company, subsidiaries, and SPVs."@en .
+
+# --- Inferred Risk Classes (populated by SWRL / reasoning rules) ---
+cmkg:HighRiskCounterparty
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "High-Risk Counterparty"@en .
+
+cmkg:SanctionContagionRisk
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "Sanction Contagion Risk"@en .
+
+cmkg:BreachedFacility
+    rdf:type owl:Class ;
+    rdfs:subClassOf cmkg:CreditFacility ;
+    rdfs:label "Breached Facility"@en .
+
+# --- Strict Disjointness Axioms ---
+fibo-be-le-lp:LegalEntity owl:disjointWith fibo-fnd-aap-ppl:NaturalPerson .
+fibo-be-le-lp:LegalEntity owl:disjointWith fibo-fnd-pty-rl:Role .
+fibo-fnd-aap-ppl:NaturalPerson owl:disjointWith fibo-fnd-pty-rl:Role .
+fibo-fbc-dae-dbt:Collateral owl:disjointWith fibo-fnd-aap-ppl:NaturalPerson .
+
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members (
+       fibo-fnd-aap-agt:AutonomousAgent
+       fibo-fnd-pty-rl:Role
+       fibo-fnd-agr-agr:Agreement
+       fibo-fnd-acc-cur:Currency
+       fibo-fnd-acc-cur:MonetaryAmount
+       fibo-fnd-dt-fd:DatePeriod
+       fibo-fbc-dae-dbt:Collateral
+       cmkg:EquityHolding
+       cmkg:FinancialCovenant
+       cmkg:ExternalIdentifier
+       cmkg:MDMConflictRecord
+       cmkg:CorporateGroup
+   ) .
+
+#################################################################
+#    Canonical ISO 4217 Currency Individuals
+#################################################################
+
+cmkg:Currency_EUR rdf:type owl:NamedIndividual , fibo-fnd-acc-cur:Currency ; rdfs:label "EUR — Euro"@en .
+cmkg:Currency_USD rdf:type owl:NamedIndividual , fibo-fnd-acc-cur:Currency ; rdfs:label "USD — US Dollar"@en .
+cmkg:Currency_GBP rdf:type owl:NamedIndividual , fibo-fnd-acc-cur:Currency ; rdfs:label "GBP — Pound Sterling"@en .
+cmkg:Currency_CHF rdf:type owl:NamedIndividual , fibo-fnd-acc-cur:Currency ; rdfs:label "CHF — Swiss Franc"@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+# --- Direct vs. Transitive Control & Ownership ---
+cmkg:holdsEquityIn
+    rdf:type owl:ObjectProperty , owl:IrreflexiveProperty ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range fibo-be-le-lp:LegalEntity ;
+    rdfs:label "holds equity in"@en ;
+    rdfs:comment "Direct ownership link. Irreflexive to reject self-ownership (length-1 loops) in OWL 2 DL while allowing length-3 cycles to be surfaced by SHACL FIN-03."@en .
+
+cmkg:controls
+    rdf:type owl:ObjectProperty , owl:IrreflexiveProperty ;
+    rdfs:subPropertyOf fibo-fnd-oac-ctl:controls ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range fibo-be-le-lp:LegalEntity ;
+    rdfs:label "directly controls"@en .
+
+cmkg:indirectlyControls
+    rdf:type owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range fibo-be-le-lp:LegalEntity ;
+    rdfs:label "indirectly controls"@en ;
+    rdfs:comment "Transitive control relation populated by SWRL-01 (kept free of cardinality/irreflexivity axioms to preserve OWL 2 DL decidability)."@en .
+
+# --- N-ary EquityHolding Links ---
+cmkg:hasHolder
+    rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf fibo-fnd-oac-own:hasOwningParty ;
+    rdfs:domain cmkg:EquityHolding ;
+    rdfs:range fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "has holder"@en .
+
+cmkg:holdsShareInEntity
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain cmkg:EquityHolding ;
+    rdfs:range fibo-be-le-lp:LegalEntity ;
+    rdfs:label "holds share in entity"@en .
+
+# --- Credit Facility, Covenant, MDM & Group Links ---
+cmkg:appliesToFacility
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain cmkg:FinancialCovenant ;
+    rdfs:range cmkg:CreditFacility ;
+    rdfs:label "applies to facility"@en .
+
+cmkg:belongsToGroup
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range cmkg:CorporateGroup ;
+    rdfs:label "belongs to corporate group"@en .
+
+cmkg:hasFacility
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range cmkg:CreditFacility ;
+    rdfs:label "has facility"@en .
+
+cmkg:hasExternalIdentifier
+    rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf fibo-fnd-rel-rel:isIdentifiedBy ;
+    owl:inverseOf cmkg:identifiesEntity ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range cmkg:ExternalIdentifier ;
+    rdfs:label "has external identifier"@en .
+
+cmkg:identifiesEntity
+    rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf fibo-fnd-arr-id:identifies ;
+    rdfs:domain cmkg:ExternalIdentifier ;
+    rdfs:range fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "identifies entity"@en .
+
+cmkg:hasMDMConflict
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range cmkg:MDMConflictRecord ;
+    rdfs:label "has MDM attribute conflict"@en .
+
+cmkg:inContextOf
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fnd-pty-rl:Role ;
+    rdfs:label "in context of"@en .
+
+# --- SKOS-Backed Classification Links ---
+cmkg:hasJurisdiction
+    rdf:type owl:ObjectProperty ;
+    rdfs:range skos:Concept ;
+    rdfs:label "has jurisdiction"@en .
+
+cmkg:hasEntityType
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range skos:Concept ;
+    rdfs:label "has entity type"@en .
+
+cmkg:hasEntityStatus
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range skos:Concept ;
+    rdfs:label "has entity status"@en .
+
+cmkg:hasInstrumentType
+    rdf:type owl:ObjectProperty ;
+    rdfs:range skos:Concept ;
+    rdfs:label "has instrument type"@en .
+
+#################################################################
+#    Datatype Properties
+#################################################################
+
+cmkg:leiValue
+    rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "LEI value"@en ;
+    rdfs:comment "Functional property ensuring a LegalEntity cannot carry two distinct ISO 17442 LEI strings simultaneously."@en .
+
+cmkg:identifierSchemeName
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:ExternalIdentifier ;
+    rdfs:range xsd:string ;
+    rdfs:label "identifier scheme name"@en .
+
+cmkg:identifierValue
+    rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf fibo-fnd-arr-id:hasTag ;
+    rdfs:domain cmkg:ExternalIdentifier ;
+    rdfs:range xsd:string ;
+    rdfs:label "identifier value"@en .
+
+cmkg:sourceSystem
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "source system"@en .
+
+cmkg:isGoldenRecord
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is MDM golden record"@en .
+
+cmkg:goldenSourcePriority
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "golden source priority rank"@en .
+
+cmkg:erMatchConfidence
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:ExternalIdentifier ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "entity resolution match confidence"@en .
+
+cmkg:erMatchMethod
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:ExternalIdentifier ;
+    rdfs:range xsd:string ;
+    rdfs:label "entity resolution match method"@en .
+
+cmkg:conflictAttribute
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:MDMConflictRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "conflicting attribute name"@en .
+
+cmkg:winningValue
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:MDMConflictRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "survivorship winning value"@en .
+
+cmkg:overriddenValue
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:MDMConflictRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "survivorship overridden value"@en .
+
+cmkg:ownershipPercentage
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:EquityHolding ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "ownership percentage"@en .
+
+cmkg:votingRightsPercentage
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:EquityHolding ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "voting rights percentage"@en .
+
+cmkg:shareClass
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:EquityHolding ;
+    rdfs:range xsd:string ;
+    rdfs:label "share class"@en .
+
+cmkg:effectiveDate
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "effective date"@en .
+
+cmkg:terminationDate
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "termination date"@en .
+
+cmkg:facilityId
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:CreditFacility ;
+    rdfs:range xsd:string ;
+    rdfs:label "facility ID"@en .
+
+cmkg:facilityStatus
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:CreditFacility ;
+    rdfs:range xsd:string ;
+    rdfs:label "facility status"@en .
+
+cmkg:currencyCode
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "ISO 4217 currency code"@en .
+
+cmkg:principalAmount
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:CreditFacility ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "principal amount"@en .
+
+cmkg:collateralValue
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-fbc-dae-dbt:Collateral ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "collateral value"@en .
+
+cmkg:collateralType
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-fbc-dae-dbt:Collateral ;
+    rdfs:range xsd:string ;
+    rdfs:label "collateral type"@en .
+
+cmkg:metricName
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:FinancialCovenant ;
+    rdfs:range xsd:string ;
+    rdfs:label "covenant metric name"@en .
+
+cmkg:thresholdOperator
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:FinancialCovenant ;
+    rdfs:range xsd:string ;
+    rdfs:label "threshold operator"@en .
+
+cmkg:thresholdValue
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:FinancialCovenant ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "threshold value"@en .
+
+cmkg:observedValue
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:FinancialCovenant ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "observed value"@en .
+
+cmkg:extractionConfidence
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain cmkg:FinancialCovenant ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "extraction confidence"@en .
+
+cmkg:sourceDocumentURI
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "source document URI"@en .
+
+cmkg:sourceCharStart
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "source character offset start"@en .
+
+cmkg:sourceCharEnd
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "source character offset end"@en .
+
+cmkg:sourceExcerpt
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "source text excerpt"@en .
+
+cmkg:isSanctioned
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "is sanctioned"@en .

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="fibo-mireot-version" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/fibo-mireot/1.0.0" uri="fibo_mireot.ttl"/>
+    <uri id="fibo-mireot-iri" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/fibo-mireot" uri="fibo_mireot.ttl"/>
+    <uri id="core-version" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology/1.0.0" uri="core.ttl"/>
+    <uri id="core-iri" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology" uri="core.ttl"/>
+    <uri id="alignment-version" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/alignment/1.0.0" uri="alignment.ttl"/>
+    <uri id="alignment-iri" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/alignment" uri="alignment.ttl"/>
+    <uri id="taxonomy-version" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/taxonomy/1.0.0" uri="taxonomy.skos.ttl"/>
+    <uri id="taxonomy-iri" name="https://neurozeljko.github.io/capital-markets-fibo-dual-kg/taxonomy" uri="taxonomy.skos.ttl"/>
+</catalog>

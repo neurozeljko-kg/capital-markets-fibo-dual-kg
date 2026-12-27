@@ -1,0 +1,186 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-rel-rel: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+# 1. Corporate Groups
+<#CorporateGroupMap>
+    a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "corporate_groups" ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Group_{group_id}" ;
+        rr:class cmkg:CorporateGroup
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "group_name" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:hasJurisdiction ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Jur_{headquarters_cc}" ]
+    ] .
+
+# 2. Legal Entities (FIBO LegalEntity)
+<#LegalEntityMap>
+    a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "legal_entities" ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{entity_id}" ;
+        rr:class fibo-be-le-lp:LegalEntity
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-rel-rel:hasLegalName ;
+        rr:objectMap [ rr:column "legal_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:leiValue ;
+        rr:objectMap [ rr:column "lei" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:hasJurisdiction ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Jur_{jurisdiction_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:belongsToGroup ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Group_{group_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:isSanctioned ;
+        rr:objectMap [ rr:column "is_sanctioned" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:sourceSystem ;
+        rr:objectMap [ rr:column "source_system" ; rr:datatype xsd:string ]
+    ] .
+
+# 3. Natural Persons
+<#NaturalPersonMap>
+    a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "natural_persons" ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Person_{person_id}" ;
+        rr:class fibo-fnd-aap-ppl:NaturalPerson
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-rel-rel:hasFormalName ;
+        rr:objectMap [ rr:column "full_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:hasJurisdiction ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Jur_{nationality_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:isSanctioned ;
+        rr:objectMap [ rr:column "is_sanctioned" ; rr:datatype xsd:boolean ]
+    ] .
+
+# 4. N-ary Equity Holdings
+<#EquityHoldingMap>
+    a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "equity_holdings" ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Holding_{holding_id}" ;
+        rr:class cmkg:EquityHolding
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:holdsShareInEntity ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{target_entity_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:ownershipPercentage ;
+        rr:objectMap [ rr:column "ownership_pct" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:votingRightsPercentage ;
+        rr:objectMap [ rr:column "voting_rights_pct" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:shareClass ;
+        rr:objectMap [ rr:column "share_class" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:effectiveDate ;
+        rr:objectMap [ rr:column "effective_date" ; rr:datatype xsd:date ]
+    ] .
+
+# 5. Credit Facilities
+<#CreditFacilityMap>
+    a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "credit_facilities" ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Facility_{facility_id}" ;
+        rr:class cmkg:CreditFacility
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:facilityId ;
+        rr:objectMap [ rr:column "facility_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "facility_name" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fbc-dae-dbt:hasBorrower ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{borrower_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fbc-dae-dbt:hasLender ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Entity_{lender_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Currency_{currency_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:currencyCode ;
+        rr:objectMap [ rr:column "currency_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:principalAmount ;
+        rr:objectMap [ rr:column "principal_amount" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:facilityStatus ;
+        rr:objectMap [ rr:column "facility_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:effectiveDate ;
+        rr:objectMap [ rr:column "effective_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fbc-fi-fi:hasMaturityDate ;
+        rr:objectMap [ rr:column "maturity_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:sourceSystem ;
+        rr:objectMap [ rr:column "source_system" ; rr:datatype xsd:string ]
+    ] .
+
+# 6. Collaterals
+<#CollateralMap>
+    a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "collaterals" ] ;
+    rr:subjectMap [
+        rr:template "https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#Collateral_{collateral_id}" ;
+        rr:class fibo-fbc-dae-dbt:Collateral
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:collateralType ;
+        rr:objectMap [ rr:column "collateral_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:currencyCode ;
+        rr:objectMap [ rr:column "currency_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cmkg:collateralValue ;
+        rr:objectMap [ rr:column "collateral_value" ; rr:datatype xsd:decimal ]
+    ] .

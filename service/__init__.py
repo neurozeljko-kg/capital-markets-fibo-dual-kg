@@ -1,0 +1,1 @@
+"""FastAPI service layer exposing CMKG Hybrid GraphRAG, UBO trace, exposure, and KG health."""

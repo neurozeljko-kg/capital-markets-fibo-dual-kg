@@ -1,0 +1,14 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_04#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_04_collateral_as_natural_person>
+    rdf:type owl:Ontology ;
+    owl:imports <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology/1.0.0> .
+
+ex:InvalidPledgedPerson
+    rdf:type owl:NamedIndividual ,
+             fibo-fbc-dae-dbt:Collateral ,
+             fibo-fnd-aap-ppl:NaturalPerson .

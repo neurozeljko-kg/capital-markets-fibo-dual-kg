@@ -1,0 +1,16 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+
+SELECT ?covenant ?facility ?metric ?op ?threshold ?observed ?isBreached
+WHERE {
+  VALUES ?g { <urn:cmkg:graph:gold:v1.0> <urn:cmkg:graph:audit:cycles:v1.0> }
+  GRAPH ?g {
+    ?covenant a cmkg:FinancialCovenant ;
+              cmkg:appliesToFacility ?facility ;
+              cmkg:metricName ?metric ;
+              cmkg:thresholdOperator ?op ;
+              cmkg:thresholdValue ?threshold ;
+              cmkg:observedValue ?observed ;
+              cmkg:isBreached ?isBreached .
+  }
+}
+ORDER BY ?covenant

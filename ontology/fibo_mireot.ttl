@@ -1,0 +1,459 @@
+@prefix : <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/fibo-mireot#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fibo-fnd-aap-agt: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/Agents/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-agr-agr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/> .
+@prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix fibo-fnd-arr-id: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/IdentifiersAndIndices/> .
+@prefix fibo-fnd-dt-fd: <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/> .
+@prefix fibo-fnd-oac-ctl: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix fibo-fnd-pty-pty: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+@prefix fibo-fnd-pty-rl: <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+@prefix fibo-fnd-rel-rel: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix fibo-be-le-cb: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix fibo-be-le-fbo: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/> .
+@prefix fibo-be-le-lei: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-be-oac-cctl: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+@prefix fibo-be-oac-cown: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/> .
+@prefix fibo-be-oac-opty: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+@prefix fibo-fbc-pas-fpas: <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/> .
+@prefix fibo-loan-ln-ln: <https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/fibo-mireot>
+    rdf:type owl:Ontology ;
+    owl:versionIRI <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/fibo-mireot/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:created "2026-12-26T00:00:00Z"^^xsd:dateTime ;
+    dcterms:creator "Željko Popov" ;
+    rdfs:label "CMKG MIREOT FIBO Subset (FND, BE, FBC, LOAN)"@en ;
+    rdfs:comment "Self-contained offline MIREOT extraction of 35 FIBO classes and 25 properties preserving original EDM Council IRIs and rdfs:isDefinedBy provenance without transitive remote imports."@en .
+
+#################################################################
+#    Annotation Properties (OWL 2 DL Header Safety)
+#################################################################
+
+dcterms:created rdf:type owl:AnnotationProperty .
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+#################################################################
+#    MIREOT Classes (35) — FND (15), BE (10), FBC (9), LOAN (1)
+#################################################################
+
+# --- FND: Agents, People, Parties & Roles ---
+fibo-fnd-aap-agt:AutonomousAgent
+    rdf:type owl:Class ;
+    rdfs:label "Autonomous Agent"@en ;
+    rdfs:comment "Something autonomous that can adapt to and interact with its environment."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/Agents/> .
+
+fibo-fnd-pty-pty:IndependentParty
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-aap-agt:AutonomousAgent ;
+    rdfs:label "Independent Party"@en ;
+    rdfs:comment "Autonomous agent capable of holding rights, obligations, and roles independently of a given contract."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+
+fibo-fnd-aap-ppl:NaturalPerson
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "Natural Person"@en ;
+    rdfs:comment "Individual human being; project MIREOT label corresponding to EDM Council FIBO's People/Person class."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+
+fibo-fnd-pty-rl:Role
+    rdf:type owl:Class ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "Named set of responsibilities, rights, or obligations played by an independent party in a context."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+
+fibo-fnd-pty-rl:AgentInRole
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-rl:Role ;
+    rdfs:label "Agent in Role"@en ;
+    rdfs:comment "Role played by an autonomous agent in a specific legal, ownership, or contractual context."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+
+# --- FND: Agreements & Contracts ---
+fibo-fnd-agr-agr:Agreement
+    rdf:type owl:Class ;
+    rdfs:label "Agreement"@en ;
+    rdfs:comment "Negotiated understanding between two or more parties reflecting mutual commitments."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/> .
+
+fibo-fnd-agr-ctr:Contract
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-agr-agr:Agreement ;
+    rdfs:label "Contract"@en ;
+    rdfs:comment "Voluntary, deliberate, and legally binding agreement between competent parties."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+
+fibo-fnd-agr-ctr:WrittenContract
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-agr-ctr:Contract ;
+    rdfs:label "Written Contract"@en ;
+    rdfs:comment "Contract formalized in a written or electronic document."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+
+# --- FND: Currency, Dates, Identifiers, Ownership & Control ---
+fibo-fnd-acc-cur:MonetaryAmount
+    rdf:type owl:Class ;
+    rdfs:label "Monetary Amount"@en ;
+    rdfs:comment "Measure of value expressed as a decimal amount paired with an ISO 4217 currency."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+
+fibo-fnd-acc-cur:Currency
+    rdf:type owl:Class ;
+    rdfs:label "Currency"@en ;
+    rdfs:comment "Medium of exchange recognized under ISO 4217."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+
+fibo-fnd-dt-fd:DatePeriod
+    rdf:type owl:Class ;
+    rdfs:label "Date Period"@en ;
+    rdfs:comment "Time span bounded by an optional start date and end date."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/> .
+
+fibo-fnd-arr-id:Identifier
+    rdf:type owl:Class ;
+    rdfs:label "Identifier"@en ;
+    rdfs:comment "Sequence of characters uniquely identifying something within an identification scheme."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/IdentifiersAndIndices/> .
+
+fibo-fnd-arr-id:IdentificationScheme
+    rdf:type owl:Class ;
+    rdfs:label "Identification Scheme"@en ;
+    rdfs:comment "System assigning unique identifiers according to explicit syntactic and governance rules."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/IdentifiersAndIndices/> .
+
+fibo-fnd-oac-own:Ownership
+    rdf:type owl:Class ;
+    rdfs:label "Ownership"@en ;
+    rdfs:comment "Situation in which a party holds legal or beneficial title over an asset or entity."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+
+fibo-fnd-oac-ctl:Control
+    rdf:type owl:Class ;
+    rdfs:label "Control"@en ;
+    rdfs:comment "Relationship in which one party exercises decisive influence over another."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+
+# --- BE: Legal Entities & Ownership/Control ---
+fibo-be-le-lp:LegalPerson
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "Legal Person"@en ;
+    rdfs:comment "Party recognized by law as capable of entering contracts and bearing obligations."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+
+fibo-be-le-lp:LegalEntity
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-be-le-lp:LegalPerson ;
+    rdfs:label "Legal Entity"@en ;
+    rdfs:comment "Legally recognized organization distinct from its owners and officers."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+
+fibo-be-le-fbo:FormalBusinessOrganization
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-be-le-lp:LegalEntity ;
+    rdfs:label "Formal Business Organization"@en ;
+    rdfs:comment "Incorporated or registered commercial entity engaged in business operations."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/> .
+
+fibo-be-le-cb:Corporation
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-be-le-fbo:FormalBusinessOrganization ;
+    rdfs:label "Corporation"@en ;
+    rdfs:comment "Formal business organization with separate legal personality and share-based ownership."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+
+fibo-be-le-lei:LegalEntityIdentifier
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-arr-id:Identifier ;
+    rdfs:label "Legal Entity Identifier (LEI)"@en ;
+    rdfs:comment "ISO 17442 20-character alphanumeric code identifying a legal entity in financial transactions."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/> .
+
+fibo-be-oac-opty:EntityOwnership
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-oac-own:Ownership ;
+    rdfs:label "Entity Ownership"@en ;
+    rdfs:comment "Ownership relationship whose subject is a legal entity."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/> .
+
+fibo-be-oac-cctl:ControllingInterest
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-oac-ctl:Control ;
+    rdfs:label "Controlling Interest"@en ;
+    rdfs:comment "Direct or indirect stake granting control over corporate decisions."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+
+fibo-be-oac-cctl:Shareholder
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-rl:AgentInRole ;
+    rdfs:label "Shareholder"@en ;
+    rdfs:comment "Role played by a party holding equity shares in a legal entity."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+
+fibo-be-oac-cctl:BeneficialOwner
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-rl:AgentInRole ;
+    rdfs:label "Beneficial Owner"@en ;
+    rdfs:comment "Natural person who ultimately owns or controls a legal entity."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+
+fibo-be-oac-cown:Shareholding
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-be-oac-opty:EntityOwnership ;
+    rdfs:label "Shareholding"@en ;
+    rdfs:comment "Ownership position represented by equity shares held during a time window."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/> .
+
+# --- FBC: Financial Instruments, Products, Debt & Roles ---
+fibo-fbc-fi-fi:FinancialInstrument
+    rdf:type owl:Class ;
+    rdfs:label "Financial Instrument"@en ;
+    rdfs:comment "Written contract giving rise to a financial asset of one entity and a liability or equity of another."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+fibo-fbc-fi-fi:EquityInstrument
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fbc-fi-fi:FinancialInstrument ;
+    rdfs:label "Equity Instrument"@en ;
+    rdfs:comment "Financial instrument evidencing residual ownership interest in a legal entity."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+fibo-fbc-pas-fpas:FinancialProduct
+    rdf:type owl:Class ;
+    rdfs:label "Financial Product"@en ;
+    rdfs:comment "Product offered by a financial institution to corporate or institutional clients."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/> .
+
+fibo-fbc-dae-dbt:DebtInstrument
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fbc-fi-fi:FinancialInstrument ;
+    rdfs:label "Debt Instrument"@en ;
+    rdfs:comment "Financial instrument evidencing a debt obligation owed by a borrower to a lender."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:CreditAgreement
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-agr-ctr:WrittenContract ;
+    rdfs:label "Credit Agreement"@en ;
+    rdfs:comment "Legally binding contract governing terms under which credit is extended."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:Collateral
+    rdf:type owl:Class ;
+    rdfs:label "Collateral"@en ;
+    rdfs:comment "Asset pledged to secure repayment of a debt obligation or credit facility."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:Borrower
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-rl:AgentInRole ;
+    rdfs:label "Borrower"@en ;
+    rdfs:comment "Role played by a party drawing funds under a credit agreement."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:Lender
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-rl:AgentInRole ;
+    rdfs:label "Lender"@en ;
+    rdfs:comment "Role played by a party extending funds under a credit agreement."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:Guarantor
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fnd-pty-rl:AgentInRole ;
+    rdfs:label "Guarantor"@en ;
+    rdfs:comment "Role played by a party guaranteeing performance of a borrower's debt obligation."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+# --- LOAN ---
+fibo-loan-ln-ln:CreditFacility
+    rdf:type owl:Class ;
+    rdfs:subClassOf fibo-fbc-dae-dbt:CreditAgreement ;
+    rdfs:label "Credit Facility"@en ;
+    rdfs:comment "Committed or uncommitted lending arrangement available to a corporate borrower."@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/> .
+
+#################################################################
+#    MIREOT Object Properties (18)
+#################################################################
+
+fibo-fnd-pty-rl:playsRole
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf fibo-fnd-pty-rl:isPlayedBy ;
+    rdfs:domain fibo-fnd-aap-agt:AutonomousAgent ;
+    rdfs:range fibo-fnd-pty-rl:Role ;
+    rdfs:label "plays role"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+
+fibo-fnd-pty-rl:isPlayedBy
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fnd-pty-rl:Role ;
+    rdfs:range fibo-fnd-aap-agt:AutonomousAgent ;
+    rdfs:label "is played by"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Roles/> .
+
+fibo-fnd-pty-pty:hasPartyInRole
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf fibo-fnd-pty-pty:isPartyInRoleOf ;
+    rdfs:range fibo-fnd-pty-rl:Role ;
+    rdfs:label "has party in role"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+
+fibo-fnd-pty-pty:isPartyInRoleOf
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fnd-pty-rl:Role ;
+    rdfs:label "is party in role of"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/> .
+
+fibo-fnd-acc-cur:hasCurrency
+    rdf:type owl:ObjectProperty ;
+    rdfs:range fibo-fnd-acc-cur:Currency ;
+    rdfs:label "has currency"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+
+fibo-fnd-acc-cur:hasNotionalAmount
+    rdf:type owl:ObjectProperty ;
+    rdfs:range fibo-fnd-acc-cur:MonetaryAmount ;
+    rdfs:label "has notional amount"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+
+fibo-fnd-oac-own:hasOwningParty
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fnd-oac-own:Ownership ;
+    rdfs:range fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "has owning party"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+
+fibo-fnd-oac-own:isOwnedBy
+    rdf:type owl:ObjectProperty ;
+    rdfs:range fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "is owned by"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+
+fibo-fnd-oac-ctl:controls
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf fibo-fnd-oac-ctl:isControlledBy ;
+    rdfs:domain fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:range fibo-be-le-lp:LegalEntity ;
+    rdfs:label "controls"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+
+fibo-fnd-oac-ctl:isControlledBy
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "is controlled by"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+
+fibo-fnd-rel-rel:governs
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "governs"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+
+fibo-fnd-rel-rel:isIdentifiedBy
+    rdf:type owl:ObjectProperty ;
+    owl:inverseOf fibo-fnd-arr-id:identifies ;
+    rdfs:range fibo-fnd-arr-id:Identifier ;
+    rdfs:label "is identified by"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+
+fibo-fnd-rel-rel:hasIdentity
+    rdf:type owl:ObjectProperty ;
+    rdfs:label "has identity"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+
+fibo-fnd-arr-id:identifies
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fnd-arr-id:Identifier ;
+    rdfs:label "identifies"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/IdentifiersAndIndices/> .
+
+fibo-fbc-dae-dbt:isCollateralizedBy
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fbc-dae-dbt:CreditAgreement ;
+    rdfs:range fibo-fbc-dae-dbt:Collateral ;
+    rdfs:label "is collateralized by"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:hasBorrower
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fbc-dae-dbt:CreditAgreement ;
+    rdfs:range fibo-be-le-lp:LegalEntity ;
+    rdfs:label "has borrower"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:hasLender
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fbc-dae-dbt:CreditAgreement ;
+    rdfs:range fibo-be-le-lp:LegalEntity ;
+    rdfs:label "has lender"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+fibo-fbc-dae-dbt:hasGuarantor
+    rdf:type owl:ObjectProperty ;
+    rdfs:domain fibo-fbc-dae-dbt:CreditAgreement ;
+    rdfs:range fibo-fnd-pty-pty:IndependentParty ;
+    rdfs:label "has guarantor"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+
+#################################################################
+#    MIREOT Data Properties (7)
+#################################################################
+
+fibo-fnd-acc-cur:hasAmount
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "has amount"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+
+fibo-fnd-rel-rel:hasLegalName
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-be-le-lp:LegalEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "has legal name"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+
+fibo-fnd-rel-rel:hasFormalName
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "has formal name"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+
+fibo-fnd-dt-fd:hasStartDate
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "has start date"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/> .
+
+fibo-fnd-dt-fd:hasEndDate
+    rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "has end date"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/> .
+
+fibo-fbc-fi-fi:hasMaturityDate
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-fbc-dae-dbt:CreditAgreement ;
+    rdfs:range xsd:date ;
+    rdfs:label "has maturity date"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+fibo-fnd-arr-id:hasTag
+    rdf:type owl:DatatypeProperty ;
+    rdfs:domain fibo-fnd-arr-id:Identifier ;
+    rdfs:range xsd:string ;
+    rdfs:label "has tag"@en ;
+    rdfs:isDefinedBy <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/IdentifiersAndIndices/> .

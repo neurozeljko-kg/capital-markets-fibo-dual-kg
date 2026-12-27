@@ -1,0 +1,21 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?facility ?borrower (ROUND(xsd:decimal(?amt) * ?fxRate * 100.0) / 100.0 AS ?exposureEur)
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?facility a cmkg:BreachedFacility ;
+              fibo-fbc-dae-dbt:hasBorrower ?borrower ;
+              cmkg:currencyCode ?cc ;
+              cmkg:principalAmount ?amt .
+  }
+  VALUES (?curr ?fxRate) {
+    ("EUR" 1.00)
+    ("USD" 0.92)
+    ("GBP" 1.17)
+    ("CHF" 1.06)
+  }
+  FILTER (STR(?cc) = STR(?curr))
+}
+ORDER BY DESC(?exposureEur) ?facility

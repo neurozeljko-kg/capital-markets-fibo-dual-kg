@@ -1,0 +1,15 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_05#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+ex:Facility_BadCurrency
+    a cmkg:CreditFacility ;
+    cmkg:facilityStatus "Active"^^xsd:string ;
+    cmkg:currencyCode "XXX"^^xsd:string ;
+    cmkg:principalAmount "1000000.00"^^xsd:decimal ;
+    cmkg:effectiveDate "2024-01-01"^^xsd:date ;
+    fibo-fbc-fi-fi:hasMaturityDate "2027-01-01"^^xsd:date ;
+    cmkg:sourceSystem "CoreBanking"^^xsd:string ;
+    prov:generatedAtTime "2026-12-26T12:00:00Z"^^xsd:dateTime .

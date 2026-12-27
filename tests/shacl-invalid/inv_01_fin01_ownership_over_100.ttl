@@ -1,0 +1,32 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_01#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+
+ex:Entity_Target
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300TARGET00000101"^^xsd:string .
+
+ex:Entity_HolderA
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300HOLDRA00000102"^^xsd:string .
+
+ex:Entity_HolderB
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300HOLDRB00000103"^^xsd:string .
+
+ex:Holding_1
+    a cmkg:EquityHolding ;
+    cmkg:hasHolder ex:Entity_HolderA ;
+    cmkg:holdsShareInEntity ex:Entity_Target ;
+    cmkg:ownershipPercentage "60.0"^^xsd:decimal ;
+    cmkg:votingRightsPercentage "60.0"^^xsd:decimal ;
+    cmkg:effectiveDate "2024-01-01"^^xsd:date .
+
+ex:Holding_2
+    a cmkg:EquityHolding ;
+    cmkg:hasHolder ex:Entity_HolderB ;
+    cmkg:holdsShareInEntity ex:Entity_Target ;
+    cmkg:ownershipPercentage "55.0"^^xsd:decimal ;
+    cmkg:votingRightsPercentage "55.0"^^xsd:decimal ;
+    cmkg:effectiveDate "2024-02-01"^^xsd:date .

@@ -1,0 +1,14 @@
+CROSS-BORDER SPV LIQUIDITY FACILITY (FAC_14)
+Document URI: https://neurozeljko.github.io/capital-markets-fibo-dual-kg/docs/doc_05_vega_spv_fac14.txt
+Borrower: Vega Structured Finance S.a r.l.
+Facility Reference: FAC_14
+Effective Date: 2024-02-15
+Extraction Pipeline: CMKG_CovenantNLP_v1
+
+Section 6.3 Leverage Limit:
+[COVENANT|id=COV_07|facility=FAC_14|borrower=Vega Structured Finance S.a r.l.|metric=LeverageRatio|op=<=|threshold=3.25|observed=2.95|confidence=0.92]
+Vega Structured Finance S.a r.l. shall maintain a Leverage Ratio <= 3.25x (Q4 2026 observed: 2.95x).
+
+Section 6.9 Corrupted Threshold Extraction (Quarantine Trap):
+[COVENANT|id=COV_Q3|facility=FAC_14|borrower=Vega Structured Finance S.a r.l.|metric=LeverageRatio|op=<=|threshold=-1.50|observed=2.10|confidence=0.89]
+Parser artifact yielding negative covenant threshold <= -1.50x (rejected by SHACL FIN-07).

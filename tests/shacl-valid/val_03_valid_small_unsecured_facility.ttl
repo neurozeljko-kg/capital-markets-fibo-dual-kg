@@ -1,0 +1,23 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/val_03#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+ex:Entity_SME
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300VALSMECO000301"^^xsd:string ;
+    cmkg:hasEntityStatus cmkg:Status_Active .
+
+ex:Fac_SmallRCF
+    a cmkg:CreditFacility ;
+    cmkg:facilityStatus "Active"^^xsd:string ;
+    fibo-fbc-dae-dbt:hasBorrower ex:Entity_SME ;
+    cmkg:currencyCode "GBP"^^xsd:string ;
+    cmkg:principalAmount "3500000.00"^^xsd:decimal ;
+    cmkg:effectiveDate "2024-09-01"^^xsd:date ;
+    fibo-fbc-fi-fi:hasMaturityDate "2027-09-01"^^xsd:date ;
+    cmkg:sourceSystem "CoreBanking"^^xsd:string ;
+    prov:generatedAtTime "2026-12-26T12:00:00Z"^^xsd:dateTime .

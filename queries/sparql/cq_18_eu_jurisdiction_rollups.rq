@@ -1,0 +1,17 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT DISTINCT ?borrower ?jurNotation
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?facility a cmkg:CreditFacility ;
+              fibo-fbc-dae-dbt:hasBorrower ?borrower .
+    ?borrower cmkg:hasJurisdiction ?jur .
+  }
+  GRAPH <urn:cmkg:graph:ontology:v1.0> {
+    ?jur skos:broader+ cmkg:Jur_EU ;
+         skos:notation ?jurNotation .
+  }
+}
+ORDER BY ?jurNotation ?borrower

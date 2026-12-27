@@ -1,0 +1,15 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+
+SELECT ?holding ?holder ?target ?ownershipPct ?votingPct ?shareClass
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?holding a cmkg:EquityHolding ;
+             cmkg:hasHolder ?holder ;
+             cmkg:holdsShareInEntity ?target ;
+             cmkg:ownershipPercentage ?ownershipPct ;
+             cmkg:votingRightsPercentage ?votingPct ;
+             cmkg:shareClass ?shareClass .
+    FILTER (?votingPct != ?ownershipPct)
+  }
+}
+ORDER BY ?holding

@@ -1,0 +1,194 @@
+name: CMKG 6-Stage Dual-Store CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Syntax, HermiT/SWRL, SHACL/ER, Oxigraph+Neo4j 25/25 Parity, Pytest & Reports
+    runs-on: ubuntu-latest
+
+    services:
+      neo4j:
+        image: neo4j:5-community
+        env:
+          NEO4J_AUTH: neo4j/cmkg_local_dev
+          NEO4J_server_memory_heap_initial__size: 256m
+          NEO4J_server_memory_heap_max__size: 512m
+        ports:
+          - 7474:7474
+          - 7687:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p cmkg_local_dev 'RETURN 1;' || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Java 21 (for Apache Jena RIOT & ROBOT/HermiT)
+        uses: actions/setup-java@v5
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[dev]"
+
+      - name: Install Apache Jena RIOT & ROBOT CLI
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/jena" "$HOME/.local/bin"
+          JENA_TAR=$(curl -fsSL https://dlcdn.apache.org/jena/binaries/ | grep -oE 'apache-jena-[0-9]+\.[0-9]+\.[0-9]+\.tar\.gz' | sort -V | tail -n 1)
+          echo "Downloading Apache Jena archive: ${JENA_TAR}"
+          curl -fsSL "https://dlcdn.apache.org/jena/binaries/${JENA_TAR}" -o /tmp/jena.tar.gz
+          tar -xzf /tmp/jena.tar.gz -C "$HOME/.local/jena" --strip-components=1
+          echo "$HOME/.local/jena/bin" >> "$GITHUB_PATH"
+
+          curl -fsSL https://github.com/ontodev/robot/releases/latest/download/robot.jar -o "$HOME/.local/jena/robot.jar"
+          cat << 'SCRIPT' > "$HOME/.local/bin/robot"
+          #!/usr/bin/env bash
+          exec java -jar "$HOME/.local/jena/robot.jar" "$@"
+          SCRIPT
+          chmod +x "$HOME/.local/bin/robot"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: "Stage 1: Syntax validation (Apache Jena riot + check_phase1)"
+        run: |
+          set -euo pipefail
+          riot --validate \
+            ontology/*.ttl \
+            rules/*.ttl \
+            ingestion/structured/r2rml_mapping.ttl \
+            data/graphs/cmkg_store.nq \
+            tests/owl-negative/*.ttl \
+            tests/shacl-valid/*.ttl \
+            tests/shacl-invalid/*.ttl
+          python scripts/check_phase1.py
+
+      - name: "Stage 2: OWL 2 DL & SWRL reasoning (ROBOT + HermiT, 5 negative tests)"
+        run: |
+          set -euo pipefail
+          robot reason --catalog ontology/catalog-v001.xml --reasoner HermiT --input ontology/core.ttl --output /tmp/core_reasoned.owl
+          robot reason --catalog ontology/catalog-v001.xml --reasoner HermiT --input ontology/alignment.ttl --output /tmp/alignment_reasoned.owl
+          robot reason --catalog ontology/catalog-v001.xml --reasoner HermiT --input rules/risk_rules.swrl.ttl --output /tmp/swrl_reasoned.owl
+          for neg in tests/owl-negative/neg_*.ttl; do
+            echo "Checking negative fixture (expect failure): ${neg}"
+            if robot reason --catalog tests/owl-negative/catalog-v001.xml --reasoner HermiT --input "${neg}" --output /tmp/neg_out.owl; then
+              echo "::error::Negative OWL fixture ${neg} unexpectedly reasoned as consistent!"
+              exit 1
+            else
+              echo "  [PASS] Rejected by HermiT as expected: ${neg}"
+            fi
+          done
+
+      - name: "Stage 3: Medallion Lakehouse, ER/MDM, Covenant Gate, N-Quads & SHACL (12/12)"
+        run: |
+          set -euo pipefail
+          python scripts/verify_phase2a.py
+          python scripts/verify_phase2b.py
+          python scripts/verify_phase2c.py
+
+      - name: "Stage 4: Live Oxigraph (25/25 SPARQL) & Live Neo4j 5 (25/25 Parity + Benchmarks)"
+        env:
+          CMKG_REQUIRE_NEO4J: "1"
+          CMKG_NEO4J_URI: "bolt://localhost:7687"
+          CMKG_NEO4J_USER: "neo4j"
+          CMKG_NEO4J_PASSWORD: "cmkg_local_dev"
+          PYTHONPATH: "."
+        run: |
+          set -euo pipefail
+          python scripts/verify_phase3a.py
+
+          docker run -d --rm --name cmkg-oxigraph -p 7878:7878 ghcr.io/oxigraph/oxigraph:latest serve --bind 0.0.0.0:7878
+          trap 'docker stop cmkg-oxigraph >/dev/null 2>&1 || true' EXIT
+
+          python - << 'PY'
+          import time
+          from pathlib import Path
+          import httpx
+          from scripts.verify_phase3a import EXPECTED_ROW_COUNTS
+
+          base = "http://127.0.0.1:7878"
+          ready = False
+          for _ in range(30):
+              try:
+                  r = httpx.get(f"{base}/query", params={"query": "ASK { ?s ?p ?o }"}, timeout=2.0)
+                  if r.status_code == 200:
+                      ready = True
+                      break
+              except Exception:
+                  pass
+              time.sleep(1.0)
+          assert ready, "Oxigraph did not become ready in 30s"
+
+          nq_bytes = Path("data/graphs/cmkg_store.nq").read_bytes()
+          load_res = httpx.post(
+              f"{base}/store",
+              content=nq_bytes,
+              headers={"Content-Type": "application/n-quads"},
+              timeout=30.0,
+          )
+          assert load_res.status_code in (200, 201, 204), f"Oxigraph load failed: {load_res.status_code} {load_res.text}"
+
+          sparql_dir = Path("queries/sparql")
+          for rq_file in sorted(sparql_dir.glob("cq_*.rq")):
+              q = rq_file.read_text(encoding="utf-8")
+              res = httpx.post(
+                  f"{base}/query",
+                  content=q.encode("utf-8"),
+                  headers={
+                      "Content-Type": "application/sparql-query",
+                      "Accept": "application/sparql-results+json",
+                  },
+                  timeout=30.0,
+              )
+              assert res.status_code == 200, f"Oxigraph {rq_file.name} HTTP {res.status_code}: {res.text}"
+              cnt = len(res.json()["results"]["bindings"])
+              exp = EXPECTED_ROW_COUNTS[rq_file.name]
+              assert cnt == exp, f"Oxigraph {rq_file.name}: got {cnt}, expected {exp}"
+              print(f"  [PASS] Oxigraph {rq_file.name}: {cnt} row(s)")
+          print("=== LIVE OXIGRAPH 25/25 SPARQL CQs PASSED ===")
+          PY
+
+          python scripts/verify_phase3b.py
+
+      - name: "Stage 5: Full pytest suite (live Neo4j 5 parity, ER, Gate, GraphRAG, FastAPI)"
+        env:
+          CMKG_REQUIRE_NEO4J: "1"
+          CMKG_NEO4J_URI: "bolt://localhost:7687"
+          CMKG_NEO4J_USER: "neo4j"
+          CMKG_NEO4J_PASSWORD: "cmkg_local_dev"
+        run: python -m pytest -v
+
+      - name: "Stage 6: Generate & verify evidence reports"
+        env:
+          CMKG_REQUIRE_NEO4J: "1"
+          CMKG_NEO4J_URI: "bolt://localhost:7687"
+          CMKG_NEO4J_USER: "neo4j"
+          CMKG_NEO4J_PASSWORD: "cmkg_local_dev"
+        run: |
+          python scripts/generate_reports.py
+          ls -lh reports/
+
+      - name: Upload generated evidence reports & Neptune CSV exports
+        uses: actions/upload-artifact@v4
+        with:
+          name: cmkg-evidence-reports
+          path: |
+            reports/
+            data/neptune_export/

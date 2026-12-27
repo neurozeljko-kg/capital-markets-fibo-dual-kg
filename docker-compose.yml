@@ -1,0 +1,51 @@
+services:
+  oxigraph:
+    image: ghcr.io/oxigraph/oxigraph:latest
+    container_name: cmkg-oxigraph
+    ports:
+      - "7878:7878"
+    command: ["serve", "--location", "/data", "--bind", "0.0.0.0:7878"]
+    volumes:
+      - oxigraph_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "exit 0"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: cmkg-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/cmkg_local_dev
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p cmkg_local_dev 'RETURN 1;' >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  cmkg-api:
+    build: .
+    container_name: cmkg-api
+    ports:
+      - "8000:8000"
+    environment:
+      CMKG_NEO4J_URI: bolt://neo4j:7687
+      CMKG_NEO4J_USER: neo4j
+      CMKG_NEO4J_PASSWORD: cmkg_local_dev
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      oxigraph:
+        condition: service_started
+
+volumes:
+  oxigraph_data:
+  neo4j_data:

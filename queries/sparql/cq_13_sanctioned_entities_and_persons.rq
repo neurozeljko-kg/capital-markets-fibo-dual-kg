@@ -1,0 +1,9 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+
+SELECT DISTINCT ?party
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?party cmkg:isSanctioned true .
+  }
+}
+ORDER BY ?party

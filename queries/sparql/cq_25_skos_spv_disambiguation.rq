@@ -1,0 +1,20 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?searchTerm ?concept ?notation ?prefEn
+WHERE {
+  GRAPH <urn:cmkg:graph:ontology:v1.0> {
+    ?concept a skos:Concept ;
+             skos:notation ?notation ;
+             skos:prefLabel ?prefEn ;
+             (skos:prefLabel|skos:altLabel|skos:hiddenLabel) ?matched .
+    FILTER (LANG(?prefEn) = "en")
+  }
+  VALUES ?searchTerm {
+    "funding vehicle"
+    "group parent"
+    "revolving line"
+    "orphan spv"
+  }
+  FILTER (LCASE(STR(?matched)) = LCASE(STR(?searchTerm)))
+}
+ORDER BY ?searchTerm ?notation

@@ -1,0 +1,29 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_04#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/> .
+@prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+
+ex:Entity_Dead
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300DEADCO00000101"^^xsd:string ;
+    cmkg:hasEntityStatus cmkg:Status_Dissolved .
+
+ex:Entity_Bank
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300BANKCO00000102"^^xsd:string ;
+    cmkg:hasEntityStatus cmkg:Status_Active .
+
+ex:Facility_Bad
+    a cmkg:CreditFacility ;
+    cmkg:facilityStatus "Active"^^xsd:string ;
+    fibo-fbc-dae-dbt:hasBorrower ex:Entity_Dead ;
+    fibo-fbc-dae-dbt:hasGuarantor ex:Entity_Bank ;
+    cmkg:currencyCode "EUR"^^xsd:string ;
+    cmkg:principalAmount "1000000.00"^^xsd:decimal ;
+    cmkg:effectiveDate "2024-01-01"^^xsd:date ;
+    fibo-fbc-fi-fi:hasMaturityDate "2027-01-01"^^xsd:date ;
+    cmkg:sourceSystem "CoreBanking"^^xsd:string ;
+    prov:generatedAtTime "2026-12-26T12:00:00Z"^^xsd:dateTime .

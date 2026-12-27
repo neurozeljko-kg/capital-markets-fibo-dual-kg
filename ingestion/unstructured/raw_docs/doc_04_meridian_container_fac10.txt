@@ -1,0 +1,14 @@
+SYNDICATED MARITIME CREDIT FACILITY (FAC_10)
+Document URI: https://neurozeljko.github.io/capital-markets-fibo-dual-kg/docs/doc_04_meridian_container_fac10.txt
+Borrower: Meridian Container Lines GmbH
+Facility Reference: FAC_10
+Effective Date: 2023-07-01
+Extraction Pipeline: CMKG_CovenantNLP_v1
+
+Section 11.4 Financial Covenants:
+[COVENANT|id=COV_06|facility=FAC_10|borrower=Meridian Container Lines GmbH|metric=NetDebtToEBITDA|op=<=|threshold=4.00|observed=4.65|confidence=0.95]
+Meridian Container Lines GmbH shall not permit Consolidated Net Debt / EBITDA to exceed <= 4.00x (Q4 2026 observed: 4.65x — BREACH DETECTED).
+
+Section 11.8 Unresolved Phantom Counterparty Reference (Quarantine Trap):
+[COVENANT|id=COV_Q2|facility=FAC_99|borrower=Phantom Shipping Holdings Ltd|metric=NetDebtToEBITDA|op=<=|threshold=3.00|observed=2.50|confidence=0.91]
+Cross-reference to non-existent facility FAC_99 and unmapped entity Phantom Shipping Holdings Ltd.

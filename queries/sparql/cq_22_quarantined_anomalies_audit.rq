@@ -1,0 +1,18 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/>
+
+SELECT ?resource ?rdfType
+WHERE {
+  GRAPH <urn:cmkg:graph:quarantine:v1.0> {
+    {
+      ?resource a fibo-be-le-lp:LegalEntity .
+      BIND("LegalEntity" AS ?rdfType)
+    }
+    UNION
+    {
+      ?resource a cmkg:CreditFacility .
+      BIND("CreditFacility" AS ?rdfType)
+    }
+  }
+}
+ORDER BY ?rdfType ?resource

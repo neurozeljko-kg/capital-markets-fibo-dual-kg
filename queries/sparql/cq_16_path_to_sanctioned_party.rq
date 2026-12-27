@@ -1,0 +1,23 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/>
+
+SELECT DISTINCT ?facility ?borrower ?sanctioned ?vector
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?facility a cmkg:CreditFacility ;
+              fibo-fbc-dae-dbt:hasBorrower ?borrower .
+    {
+      ?facility fibo-fbc-dae-dbt:hasGuarantor ?sanctioned .
+      ?sanctioned cmkg:isSanctioned true .
+      BIND("direct_guarantor" AS ?vector)
+    }
+    UNION
+    {
+      ?facility fibo-fbc-dae-dbt:hasGuarantor ?mid .
+      ?sanctioned cmkg:holdsEquityIn ?mid ;
+                  cmkg:isSanctioned true .
+      BIND("guarantor_owner" AS ?vector)
+    }
+  }
+}
+ORDER BY ?facility ?sanctioned ?vector

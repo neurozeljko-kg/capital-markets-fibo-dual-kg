@@ -1,0 +1,18 @@
+PREFIX cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#>
+PREFIX fibo-fbc-dae-dbt: <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?facility ?principalAmt ?collateralTotal
+       (ROUND((xsd:decimal(?collateralTotal) / xsd:decimal(?principalAmt)) * 10000.0) / 100.0 AS ?coveragePct)
+WHERE {
+  GRAPH <urn:cmkg:graph:gold:v1.0> {
+    ?facility a cmkg:CreditFacility ;
+              cmkg:principalAmount ?principalAmt .
+    OPTIONAL {
+      ?facility fibo-fbc-dae-dbt:isCollateralizedBy ?col .
+      ?col cmkg:collateralValue ?cVal .
+    }
+    BIND(COALESCE(xsd:decimal(?cVal), 0.0) AS ?collateralTotal)
+  }
+}
+ORDER BY ?facility

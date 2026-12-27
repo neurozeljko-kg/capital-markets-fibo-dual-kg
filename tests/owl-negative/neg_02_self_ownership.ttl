@@ -1,0 +1,13 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_02#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+
+<https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/neg_02_self_ownership>
+    rdf:type owl:Ontology ;
+    owl:imports <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology/1.0.0> .
+
+ex:SelfOwningCorp
+    rdf:type owl:NamedIndividual , fibo-be-le-lp:LegalEntity ;
+    cmkg:holdsEquityIn ex:SelfOwningCorp .

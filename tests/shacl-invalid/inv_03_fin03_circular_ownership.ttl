@@ -1,0 +1,19 @@
+@prefix ex: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/tests/inv_03#> .
+@prefix cmkg: <https://neurozeljko.github.io/capital-markets-fibo-dual-kg/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+
+ex:Entity_X
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300CYCLEX00000101"^^xsd:string ;
+    cmkg:holdsEquityIn ex:Entity_Y .
+
+ex:Entity_Y
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300CYCLEY00000102"^^xsd:string ;
+    cmkg:holdsEquityIn ex:Entity_Z .
+
+ex:Entity_Z
+    a fibo-be-le-lp:LegalEntity ;
+    cmkg:leiValue "549300CYCLEZ00000103"^^xsd:string ;
+    cmkg:holdsEquityIn ex:Entity_X .
